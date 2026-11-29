@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://c02i6uonp8oea"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://blh3orp0t0ieb" path="res://Art/UI/图标2/快速射击.png" id="supplement_icon"]
+
+[resource]
+script = ExtResource("1")
+Id = "QuickShotUnlock"
+Title = "快速射击"
+Icon = ExtResource("supplement_icon")
+Description = "射箭蓄力未达到通常的释放时间也能松手发射；仍可继续蓄力。过早释放按半蓄力的伤害和速度计算。"

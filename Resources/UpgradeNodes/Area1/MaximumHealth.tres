@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://dc8ow082hcohg"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c66qsvcjb6i1x" path="res://Art/UI/图标/最大生命.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "MaximumHealth"
+Title = "最大生命"
+Icon = ExtResource("2_icon")
+Description = "提高鼠鼠能够拥有的生命值上限。"
+MaxLevel = 33
+ProvidesUpgrade = true
+UpgradeType = 2

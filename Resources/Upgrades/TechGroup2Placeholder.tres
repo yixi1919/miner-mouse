@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TechDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[resource]
+script = ExtResource("1")
+Id = "Group2Placeholder"
+Title = "第 2 组节点"
+Description = "默认隐藏，用于后续组解锁。"
+MaxLevel = 1
+LevelCosts = Array[int]([1])
+GroupId = 2
+StartsAvailable = true

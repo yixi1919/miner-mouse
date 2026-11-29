@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MagicParticlePickupConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Economy/MagicParticlePickupConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+Value = 1
+AttractionRadius = 140.0
+AttractionSpeed = 360.0
+CollectionDistance = 10.0

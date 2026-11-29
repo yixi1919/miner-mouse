@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://8asckl0lojxw"]
+
+[ext_resource type="Script" uid="uid://2f62vuqqlid4" path="res://Scripts/UI/TechNodeController.cs" id="1_node"]
+[ext_resource type="Texture2D" uid="uid://cgfdweybhkfrc" path="res://Art/UI/科技树/格子.png" id="2_cell"]
+[ext_resource type="Texture2D" uid="uid://cu6m8pql2gdbe" path="res://Art/UI/图标/鼠鼠我啊.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://do6gk7rkiudml" path="res://Art/UI/科技树/格子 半透明黑色.png" id="4_shade"]
+[ext_resource type="Texture2D" uid="uid://kp3jdwb81wyg" path="res://Art/UI/科技树/格子标志 锁定.png" id="5_locked"]
+[ext_resource type="Texture2D" uid="uid://dw2el5qh0lk0h" path="res://Art/UI/科技树/格子标志 可升级.png" id="6_upgrade"]
+[ext_resource type="Texture2D" uid="uid://bm8tbwnkcd0ce" path="res://Art/UI/科技树/格子标志 已升满.png" id="7_maxed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_selection_outline"]
+draw_center = false
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 0.08, 0.22, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_left = 28
+corner_radius_bottom_right = 28
+shadow_color = Color(0.015, 0.06, 0.09, 0.95)
+shadow_size = 4
+
+[node name="TechNode" type="Control" unique_id=976685449]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_node")
+
+[node name="SelectionBackdrop" type="Panel" parent="."]
+visible = false
+z_index = -2
+layout_mode = 0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 212.0
+offset_bottom = 212.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_selection_outline")
+
+[node name="Background" type="TextureRect" parent="." unique_id=175826138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cell")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1708275161]
+z_index = 1
+layout_mode = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 178.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnavailableOverlay" type="TextureRect" parent="." unique_id=383304338]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_shade")
+expand_mode = 1
+
+[node name="LockedMark" type="TextureRect" parent="." unique_id=1542243094]
+z_index = 3
+layout_mode = 0
+offset_left = 129.0
+offset_top = 129.0
+offset_right = 194.0
+offset_bottom = 194.0
+mouse_filter = 2
+texture = ExtResource("5_locked")
+expand_mode = 1
+
+[node name="UpgradeableMark" type="TextureRect" parent="." unique_id=455478378]
+z_index = 3
+layout_mode = 0
+offset_left = 129.0
+offset_top = 129.0
+offset_right = 194.0
+offset_bottom = 194.0
+mouse_filter = 2
+texture = ExtResource("6_upgrade")
+expand_mode = 1
+
+[node name="MaxedMark" type="TextureRect" parent="." unique_id=1752076151]
+z_index = 3
+layout_mode = 0
+offset_left = 129.0
+offset_top = 129.0
+offset_right = 194.0
+offset_bottom = 194.0
+mouse_filter = 2
+texture = ExtResource("7_maxed")
+expand_mode = 1

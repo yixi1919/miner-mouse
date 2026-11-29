@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Economy/CoinPickup.cs" id="1_coin"]
+[ext_resource type="Resource" path="res://Resources/Economy/DefaultCoinPickupConfig.tres" id="2_config"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup_range"]
+radius = 120.0
+
+[node name="CoinPickup" type="Area2D" groups=["coin_pickup"]]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("1_coin")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(9, 0, 6.364, 6.364, 0, 9, -6.364, 6.364, -9, 0, -6.364, -6.364, 0, -9, 6.364, -6.364)
+color = Color(1, 0.82, 0.08, 1)
+
+[node name="PickupRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange"]
+shape = SubResource("CircleShape2D_pickup_range")

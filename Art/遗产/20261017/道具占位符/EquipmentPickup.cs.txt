@@ -1,0 +1,28 @@
+using Godot;
+using MinerMouse.Player;
+using MinerMouse.Upgrades;
+
+namespace MinerMouse.Economy;
+
+public partial class EquipmentPickup : Area2D
+{
+    public UpgradeType ItemType { get; set; }
+    public string Title { get; set; } = "道具";
+    public Texture2D? Icon { get; set; }
+    private bool _collected;
+    public override void _Ready()
+    {
+        AddToGroup("equipment_pickup"); CollisionLayer=0; CollisionMask=1;
+        AddChild(new CollisionShape2D { Shape=new CircleShape2D {Radius=18} });
+        AddChild(new Label { Text=Title, Position=new Vector2(-45,-45), MouseFilter=Control.MouseFilterEnum.Ignore });
+        if (Icon is not null) AddChild(new Sprite2D {Texture=Icon,Scale=new Vector2(36f/Icon.GetWidth(),36f/Icon.GetHeight())});
+        BodyEntered+=OnBodyEntered;
+    }
+    public override void _Draw() => DrawCircle(Vector2.Zero,18,new Color(1f,0.8f,0.2f,0.8f));
+    public bool TryCollect(PlayerController player)
+    {
+        if (_collected || !player.IsAlive) return false;
+        _collected=true; player.DropEffects.ApplyItem(ItemType); QueueFree(); return true;
+    }
+    private void OnBodyEntered(Node2D body) { if (body is PlayerController player) TryCollect(player); }
+}

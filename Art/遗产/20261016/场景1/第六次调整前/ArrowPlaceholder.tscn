@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/ArrowProjectile.cs" id="1_arrow"]
+[ext_resource type="Resource" path="res://Resources/Weapons/DefaultArrowProjectileConfig.tres" id="2_config"]
+[ext_resource type="Script" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="3_depth"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrow"]
+size = Vector2(28, 4)
+
+[node name="ArrowProjectile" type="Area2D" groups=["arrow_projectile"]]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_arrow")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-14, -2, 10, -2, 14, 0, 10, 2, -14, 2)
+color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_arrow")
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("3_depth")

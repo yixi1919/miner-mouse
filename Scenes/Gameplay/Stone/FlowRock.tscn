@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bj80wn0nvp7ap" path="res://Scripts/World/FlowRock.cs" id="1_rock"]
+[ext_resource type="Resource" path="res://Resources/World/FlowRockConfig.tres" id="2_config"]
+[ext_resource type="Texture2D" uid="uid://cc2qc42ikan56" path="res://Art/Sprite/背景与障碍物/场景2/石块/石头1.png" id="3_texture"]
+[ext_resource type="Script" uid="uid://drrksdvanr873" path="res://Scripts/Economy/CoinDropper.cs" id="4_dropper"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Pickups/CoinPickup.tscn" id="5_pickup"]
+[ext_resource type="Script" uid="uid://qxysvmh4je8u" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="6_depth"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(64, 64)
+
+[node name="FlowRock" type="StaticBody2D" groups=["damageable", "flow_obstacle"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_rock")
+Config = ExtResource("2_config")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="CoinDropper" type="Node" parent="."]
+script = ExtResource("4_dropper")
+CoinPickupScene = ExtResource("5_pickup")
+MinimumCount = 3
+MaximumCount = 5
+ScatterRadius = 34.0
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("6_depth")
+UpdateContinuously = false
+SortOriginPath = NodePath("../SortAnchor")
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(3, 32)

@@ -1,0 +1,1981 @@
+[gd_scene format=3 uid="uid://d4b63f5ykrloo"]
+
+[ext_resource type="Script" uid="uid://ciq3pi68ix5ny" path="res://Scripts/UI/TechTreePanelController.cs" id="1_panel"]
+[ext_resource type="Script" uid="uid://cfx3jg058vko" path="res://Scripts/UI/TechConnectionLayer.cs" id="2_lines"]
+[ext_resource type="PackedScene" uid="uid://8asckl0lojxw" path="res://Scenes/UI/TechNode.tscn" id="3_node"]
+[ext_resource type="Resource" uid="uid://3nwmqvf077x3" path="res://Resources/Upgrades/TechRootPlaceholder.tres" id="4_root"]
+[ext_resource type="Resource" uid="uid://bkuddm21kkxbo" path="res://Resources/UpgradeNodes/Area1/MeleeDamage.tres" id="5_melee"]
+[ext_resource type="Resource" uid="uid://dc8ow082hcohg" path="res://Resources/UpgradeNodes/Area1/MaximumHealth.tres" id="6_health"]
+[ext_resource type="Resource" uid="uid://ca4y40uuc6x4q" path="res://Resources/UpgradeNodes/Area1/MaximumStamina.tres" id="7_stamina"]
+[ext_resource type="Texture2D" uid="uid://crt4txkj87lqb" path="res://Art/UI/科技树/科技树背景.png" id="9_background"]
+[ext_resource type="Texture2D" uid="uid://716l7u6o53vp" path="res://Art/UI/科技树/按钮1.png" id="10_button1"]
+[ext_resource type="Texture2D" uid="uid://dnatspx8a0xwc" path="res://Art/UI/科技树/按钮2.png" id="11_button2"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/HealthRegeneration.tres" id="12_regen"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/DamageReduction.tres" id="13_reduction"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/MeleeCriticalChance.tres" id="14_crit_chance"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/CriticalDamage.tres" id="15_crit_damage"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ResourceMultiplier.tres" id="16_resource_multiplier"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ResourcePickupRange.tres" id="17_pickup_range"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/RareOreSpawnChance.tres" id="18_rare_ore"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/OreRefreshRate.tres" id="19_ore_refresh"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/SmallMonsterRefreshRate.tres" id="20_monster_refresh"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/Region1MonsterRefreshRate.tres" id="20_region1_monster_refresh"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/AutoAttackUnlock.tres" id="21_auto_attack"]
+[ext_resource type="Resource" uid="uid://ck0f8qiiyyvog" path="res://Resources/UpgradeNodes/Area1/DashUnlock.tres" id="22_dash"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/DashCooldownReduction.tres" id="23_dash_cooldown"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/MoveSpeed.tres" id="24_move_speed"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/MeleeAttackSpeed.tres" id="25_melee_speed"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArrowCapacity.tres" id="26_arrow_capacity"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/GrenadeCapacity.tres" id="27_grenade_capacity"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArrowDamage.tres" id="combat_ArrowDamage"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArrowFlightSpeed.tres" id="combat_ArrowFlightSpeed"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArrowReplenishmentSpeed.tres" id="combat_ArrowReplenishmentSpeed"]
+[ext_resource type="Resource" uid="uid://ccxljt0abn8sf" path="res://Resources/UpgradeNodes/Combat/BombThrowUnlock.tres" id="combat_BombThrowUnlock"]
+[ext_resource type="Resource" uid="uid://chyo57i1oecx6" path="res://Resources/UpgradeNodes/Combat/SkillGreatsword.tres" id="combat_Greatsword"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/GrenadeDamage.tres" id="combat_GrenadeDamage"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/GrenadeRange.tres" id="combat_GrenadeRange"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/GrenadeReplenishmentSpeed.tres" id="combat_GrenadeReplenishmentSpeed"]
+[ext_resource type="Resource" uid="uid://bihyd25a75ytb" path="res://Resources/UpgradeNodes/Combat/SkillHammer.tres" id="combat_Hammer"]
+[ext_resource type="Resource" uid="uid://cugelbd4l6ptp" path="res://Resources/UpgradeNodes/Combat/SkillLightning.tres" id="combat_Lightning"]
+[ext_resource type="Resource" uid="uid://bp5kb81f85exe" path="res://Resources/UpgradeNodes/Combat/SkillPoison.tres" id="combat_Poison"]
+[ext_resource type="Resource" uid="uid://c02i6uonp8oea" path="res://Resources/UpgradeNodes/Combat/QuickShotUnlock.tres" id="combat_QuickShotUnlock"]
+[ext_resource type="Resource" uid="uid://cmtorwfojh7cx" path="res://Resources/UpgradeNodes/Combat/SkillSniper.tres" id="combat_Sniper"]
+[ext_resource type="Resource" uid="uid://ds3pyjupetjjd" path="res://Resources/UpgradeNodes/Combat/SkillTower.tres" id="combat_Tower"]
+[ext_resource type="Texture2D" uid="uid://bfavmkyu3obuv" path="res://Art/UI/图标2/攻速buff.png" id="direct_icon_DropAttackSpeedBuff"]
+[ext_resource type="Texture2D" uid="uid://bg8oejq7uwthf" path="res://Art/UI/图标2/能量药剂.png" id="direct_icon_DropEnergyPotion"]
+[ext_resource type="Texture2D" uid="uid://c76woqysi4ggv" path="res://Art/UI/图标2/血包.png" id="direct_icon_DropHealthPack"]
+[ext_resource type="Texture2D" uid="uid://hydcuwi1pe38" path="res://Art/UI/图标2/饮血.png" id="direct_icon_DropLifeSteal"]
+[ext_resource type="Texture2D" uid="uid://dy1hymtarfssp" path="res://Art/UI/图标2/混合.png" id="direct_icon_DropMixedPickup"]
+[ext_resource type="Texture2D" uid="uid://4erx8w4gs10h" path="res://Art/UI/图标2/护盾.png" id="direct_icon_DropShield"]
+[ext_resource type="Texture2D" uid="uid://bo8mm00xcad7c" path="res://Art/UI/图标2/转转火.png" id="direct_icon_DropSpinningFire"]
+[ext_resource type="Texture2D" uid="uid://b1eb6vfkxjfid" path="res://Art/UI/图标2/兴奋剂.png" id="direct_icon_DropStimulant"]
+[ext_resource type="Texture2D" uid="uid://cwtw8cbgedckw" path="res://Art/UI/图标2/重剑横扫.png" id="direct_icon_SkillGreatsword"]
+[ext_resource type="Texture2D" uid="uid://eyck1sqrvvx6" path="res://Art/UI/图标2/锤子重击.png" id="direct_icon_SkillHammer"]
+[ext_resource type="Texture2D" uid="uid://cgcqwuoxl7eo1" path="res://Art/UI/图标2/闪电.png" id="direct_icon_SkillLightning"]
+[ext_resource type="Texture2D" uid="uid://birsfleosril8" path="res://Art/UI/图标2/毒雾.png" id="direct_icon_SkillPoison"]
+[ext_resource type="Texture2D" uid="uid://2thdebv46wc4" path="res://Art/UI/图标2/狙击.png" id="direct_icon_SkillSniper"]
+[ext_resource type="Texture2D" uid="uid://cmtgcxav0d2yt" path="res://Art/UI/图标2/箭塔.png" id="direct_icon_SkillTower"]
+[ext_resource type="Resource" uid="uid://bcn3a288n4yd0" path="res://Resources/UpgradeNodes/Combat/DropAttackSpeedBuff.tres" id="drop_AttackSpeedBuff"]
+[ext_resource type="Resource" uid="uid://bysrldy5tr0wj" path="res://Resources/UpgradeNodes/Combat/DropEnergyPotion.tres" id="drop_EnergyPotion"]
+[ext_resource type="Resource" uid="uid://c03j3dtmv6v4f" path="res://Resources/UpgradeNodes/Combat/DropHealthPack.tres" id="drop_HealthPack"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Combat/DropLifeSteal.tres" id="drop_LifeSteal"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Combat/DropMixedPickup.tres" id="drop_MixedPickup"]
+[ext_resource type="Resource" uid="uid://cyp3c3rkfgsw5" path="res://Resources/UpgradeNodes/Combat/DropShield.tres" id="drop_Shield"]
+[ext_resource type="Resource" uid="uid://bj2n6l8yhsy57" path="res://Resources/UpgradeNodes/Combat/DropSpinningFire.tres" id="drop_SpinningFire"]
+[ext_resource type="Resource" uid="uid://b5x7j2352obpt" path="res://Resources/UpgradeNodes/Combat/DropStimulant.tres" id="drop_Stimulant"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArmorPenetration.tres" id="group1_ArmorPenetration"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/KnockbackForce.tres" id="group1_KnockbackForce"]
+[ext_resource type="Resource" path="res://Resources/UpgradeNodes/Area1/ArrowPierce.tres" id="group2_ArrowPierce"]
+[ext_resource type="Resource" uid="uid://b00uxm54o6jf1" path="res://Resources/UpgradeNodes/Area1/InvincibleDashUnlock.tres" id="invincible_dash"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+bg_color = Color(0.18, 0.145, 0.105, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.075, 0.045, 0.025, 0.98)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button1"]
+texture = ExtResource("10_button1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button2"]
+texture = ExtResource("11_button2")
+
+[node name="TechTreePanel" type="Control" unique_id=893896252]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="PanelBackground" type="TextureRect" parent="." unique_id=1843634337]
+z_index = -1
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_background")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TechTreeEditorCanvas" type="TextureRect" parent="." unique_id=1224953509]
+z_index = -1
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6553.0
+offset_top = -5320.0
+offset_right = 6322.0
+offset_bottom = 4606.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_background")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TreeViewport" type="Control" parent="." unique_id=1837426195]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 88.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Canvas" type="Control" parent="TreeViewport" unique_id=1341863408]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Connections" type="Control" parent="TreeViewport/Canvas" unique_id=2058188373]
+unique_name_in_owner = true
+z_index = 1
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_lines")
+
+[node name="TechNodes" type="Control" parent="TreeViewport/Canvas" unique_id=1085828068]
+unique_name_in_owner = true
+z_index = 2
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="RootNode" parent="TreeViewport/Canvas/TechNodes" unique_id=1600197910 instance=ExtResource("3_node")]
+layout_mode = 0
+offset_left = -1736.0
+offset_top = -154.0
+offset_right = -1536.0
+offset_bottom = 46.0
+Definition = ExtResource("4_root")
+SubsequentTechNodes = Array[NodePath]([NodePath("../Group1/MeleeDamage"), NodePath("../Group1/MaximumHealth"), NodePath("../Group1/MaximumStamina")])
+
+[node name="Skill" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1253087454]
+
+[node name="SkillLightning" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=2031648269 instance=ExtResource("3_node")]
+offset_left = 721.0
+offset_top = 249.0
+offset_right = 921.0
+offset_bottom = 449.0
+Definition = ExtResource("combat_Lightning")
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillLightning" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillLightning")
+
+[node name="SkillPoison" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=986711913 instance=ExtResource("3_node")]
+offset_left = 201.0
+offset_top = 249.0
+offset_right = 401.0
+offset_bottom = 449.0
+Definition = ExtResource("combat_Poison")
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillPoison" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillPoison")
+
+[node name="SkillSniper" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=764039668 instance=ExtResource("3_node")]
+offset_left = 1241.0
+offset_top = 249.0
+offset_right = 1441.0
+offset_bottom = 449.0
+Definition = ExtResource("combat_Sniper")
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillSniper" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillSniper")
+
+[node name="SkillGreatsword" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=304254560 instance=ExtResource("3_node")]
+offset_left = 461.0
+offset_top = 249.0
+offset_right = 661.0
+offset_bottom = 449.0
+Definition = ExtResource("combat_Greatsword")
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillGreatsword" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillGreatsword")
+
+[node name="SkillHammer" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=394600467 instance=ExtResource("3_node")]
+offset_left = 981.0
+offset_top = 249.0
+offset_right = 1181.0
+offset_bottom = 449.0
+Definition = ExtResource("combat_Hammer")
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillHammer" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillHammer")
+
+[node name="SkillTower" parent="TreeViewport/Canvas/TechNodes/Skill" unique_id=908707368 instance=ExtResource("3_node")]
+offset_left = 1510.0
+offset_top = 248.0
+offset_right = 1710.0
+offset_bottom = 448.0
+Definition = ExtResource("combat_Tower")
+GroupId = 6
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Skill/SkillTower" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_SkillTower")
+
+[node name="Item" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=982017759]
+
+[node name="DropMixedPickup" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=555949268 instance=ExtResource("3_node")]
+offset_left = -397.0
+offset_top = 258.0
+offset_right = -197.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_MixedPickup")
+OverrideGroupId = true
+GroupId = 2
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropMixedPickup" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropMixedPickup")
+
+[node name="DropEnergyPotion" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=1520316814 instance=ExtResource("3_node")]
+offset_left = -655.0
+offset_top = 258.0
+offset_right = -455.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_EnergyPotion")
+OverrideGroupId = true
+GroupId = 1
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropEnergyPotion" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropEnergyPotion")
+
+[node name="DropSpinningFire" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=1186334842 instance=ExtResource("3_node")]
+offset_left = -915.0
+offset_top = 258.0
+offset_right = -715.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_SpinningFire")
+GroupId = 2
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropSpinningFire" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropSpinningFire")
+
+[node name="DropHealthPack" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=716253061 instance=ExtResource("3_node")]
+offset_left = -1435.0
+offset_top = 258.0
+offset_right = -1235.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_HealthPack")
+GroupId = 3
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropHealthPack" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropHealthPack")
+
+[node name="DropShield" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=1159437993 instance=ExtResource("3_node")]
+offset_left = -1943.0
+offset_top = 258.0
+offset_right = -1743.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_Shield")
+GroupId = 4
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropShield" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropShield")
+
+[node name="DropAttackSpeedBuff" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=94359250 instance=ExtResource("3_node")]
+offset_left = -2203.0
+offset_top = 258.0
+offset_right = -2003.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_AttackSpeedBuff")
+GroupId = 5
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropAttackSpeedBuff" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropAttackSpeedBuff")
+
+[node name="DropStimulant" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=95367971 instance=ExtResource("3_node")]
+offset_left = -1175.0
+offset_top = 258.0
+offset_right = -975.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_Stimulant")
+GroupId = 2
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropStimulant" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropStimulant")
+
+[node name="DropLifeSteal" parent="TreeViewport/Canvas/TechNodes/Item" unique_id=102979514 instance=ExtResource("3_node")]
+offset_left = -1686.0
+offset_top = 258.0
+offset_right = -1486.0
+offset_bottom = 458.0
+Definition = ExtResource("drop_LifeSteal")
+OverrideGroupId = true
+GroupId = 3
+
+[node name="Icon" parent="TreeViewport/Canvas/TechNodes/Item/DropLifeSteal" index="2" unique_id=1708275161]
+texture = ExtResource("direct_icon_DropLifeSteal")
+
+[node name="Group1" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=932740848]
+position = Vector2(-1672, 0)
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1426842476 instance=ExtResource("3_node")]
+offset_left = -730.0
+offset_top = -145.0
+offset_right = -530.0
+offset_bottom = 55.0
+Definition = ExtResource("5_melee")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 2.0
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../RootNode")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeAttackSpeed")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=2144145691 instance=ExtResource("3_node")]
+offset_left = -412.0
+offset_top = -396.0
+offset_right = -212.0
+offset_bottom = -196.0
+Definition = ExtResource("6_health")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 20.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../RootNode")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+
+[node name="MaximumStamina" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1632616097 instance=ExtResource("3_node")]
+offset_left = -61.0
+offset_top = -550.0
+offset_right = 139.0
+offset_bottom = -350.0
+Definition = ExtResource("7_stamina")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 3.0
+MaxLevel = 10
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../RootNode")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../RareOreSpawnChance"), NodePath("../ResourcePickupRange")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1230024202 instance=ExtResource("3_node")]
+offset_left = -551.0
+offset_top = -705.0
+offset_right = -351.0
+offset_bottom = -505.0
+Definition = ExtResource("12_regen")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.5
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+
+[node name="DamageReduction" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1994369406 instance=ExtResource("3_node")]
+offset_left = -272.0
+offset_top = -999.0
+offset_right = -72.0
+offset_bottom = -799.0
+Definition = ExtResource("13_reduction")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DashUnlock"), NodePath("../MoveSpeed")])
+
+[node name="MeleeCriticalChance" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=700715669 instance=ExtResource("3_node")]
+offset_left = -1097.0
+offset_top = -1230.0
+offset_right = -897.0
+offset_bottom = -1030.0
+Definition = ExtResource("14_crit_chance")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.01
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../CriticalDamage")])
+
+[node name="CriticalDamage" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1609312896 instance=ExtResource("3_node")]
+offset_left = -833.0
+offset_top = -992.0
+offset_right = -633.0
+offset_bottom = -792.0
+Definition = ExtResource("15_crit_damage")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.04
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeAttackSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeCriticalChance")])
+
+[node name="ResourceMultiplier" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1270245251 instance=ExtResource("3_node")]
+offset_left = 617.0
+offset_top = -821.0
+offset_right = 817.0
+offset_bottom = -621.0
+Definition = ExtResource("16_resource_multiplier")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.05
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../RareOreSpawnChance")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../OreRefreshRate")])
+
+[node name="ResourcePickupRange" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=446483537 instance=ExtResource("3_node")]
+offset_left = 126.0
+offset_top = -1219.0
+offset_right = 326.0
+offset_bottom = -1019.0
+Definition = ExtResource("17_pickup_range")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 30.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumStamina")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowCapacity"), NodePath("../GrenadeCapacity")])
+
+[node name="RareOreSpawnChance" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1202168890 instance=ExtResource("3_node")]
+offset_left = 310.0
+offset_top = -547.0
+offset_right = 510.0
+offset_bottom = -347.0
+Definition = ExtResource("18_rare_ore")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.005
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumStamina")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier"), NodePath("../Region1MonsterRefreshRate")])
+
+[node name="Region1MonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=819894693 instance=ExtResource("3_node")]
+offset_left = 640.0
+offset_top = -340.0
+offset_right = 840.0
+offset_bottom = -140.0
+Definition = ExtResource("20_region1_monster_refresh")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 1.0
+MaxLevel = 10
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../RareOreSpawnChance")])
+
+[node name="OreRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1970352633 instance=ExtResource("3_node")]
+offset_left = 289.0
+offset_top = -918.0
+offset_right = 489.0
+offset_bottom = -718.0
+Definition = ExtResource("19_ore_refresh")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../SmallMonsterRefreshRate")])
+
+[node name="SmallMonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1227806362 instance=ExtResource("3_node")]
+offset_left = 557.0
+offset_top = -1203.0
+offset_right = 757.0
+offset_bottom = -1003.0
+Definition = ExtResource("20_monster_refresh")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../OreRefreshRate")])
+
+[node name="AutoAttackUnlock" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1029235773 instance=ExtResource("3_node")]
+offset_left = -1340.0
+offset_top = -643.0
+offset_right = -1140.0
+offset_bottom = -443.0
+Definition = ExtResource("21_auto_attack")
+OverrideGroupId = true
+GroupId = 1
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeAttackSpeed")])
+
+[node name="DashUnlock" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=877166531 instance=ExtResource("3_node")]
+offset_left = -298.0
+offset_top = -1334.0
+offset_right = -98.0
+offset_bottom = -1134.0
+Definition = ExtResource("22_dash")
+OverrideGroupId = true
+GroupId = 1
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DashCooldownReduction")])
+
+[node name="DashCooldownReduction" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1466703716 instance=ExtResource("3_node")]
+offset_left = -526.0
+offset_top = -1659.0
+offset_right = -326.0
+offset_bottom = -1459.0
+Definition = ExtResource("23_dash_cooldown")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = -0.06
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DashUnlock")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../KnockbackForce"), NodePath("../ArmorPenetration")])
+
+[node name="MoveSpeed" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=2092149840 instance=ExtResource("3_node")]
+offset_left = -638.0
+offset_top = -1328.0
+offset_right = -438.0
+offset_bottom = -1128.0
+Definition = ExtResource("24_move_speed")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 20.0
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+
+[node name="MeleeAttackSpeed" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1440014154 instance=ExtResource("3_node")]
+offset_left = -958.0
+offset_top = -649.0
+offset_right = -758.0
+offset_bottom = -449.0
+Definition = ExtResource("25_melee_speed")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.1
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../AutoAttackUnlock"), NodePath("../CriticalDamage")])
+
+[node name="ArrowCapacity" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=762688420 instance=ExtResource("3_node")]
+offset_left = 544.0
+offset_top = -1671.0
+offset_right = 744.0
+offset_bottom = -1471.0
+Definition = ExtResource("26_arrow_capacity")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 2.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourcePickupRange")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowFlightSpeed")])
+
+[node name="GrenadeCapacity" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=418073281 instance=ExtResource("3_node")]
+offset_left = 176.0
+offset_top = -1674.0
+offset_right = 376.0
+offset_bottom = -1474.0
+Definition = ExtResource("27_grenade_capacity")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourcePickupRange")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeReplenishmentSpeed")])
+
+[node name="QuickShotUnlock" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=200927813 instance=ExtResource("3_node")]
+offset_left = 809.0
+offset_top = -2264.0
+offset_right = 1009.0
+offset_bottom = -2064.0
+Definition = ExtResource("combat_QuickShotUnlock")
+OverrideGroupId = true
+GroupId = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=95894917 instance=ExtResource("3_node")]
+offset_left = 535.0
+offset_top = -2264.0
+offset_right = 735.0
+offset_bottom = -2064.0
+Definition = ExtResource("combat_ArrowDamage")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowFlightSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../QuickShotUnlock")])
+
+[node name="ArrowFlightSpeed" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=764709052 instance=ExtResource("3_node")]
+offset_left = 540.0
+offset_top = -2017.0
+offset_right = 740.0
+offset_bottom = -1817.0
+Definition = ExtResource("combat_ArrowFlightSpeed")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 100.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="ArrowReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1810769802 instance=ExtResource("3_node")]
+offset_left = 809.0
+offset_top = -2528.0
+offset_right = 1009.0
+offset_bottom = -2328.0
+Definition = ExtResource("combat_ArrowReplenishmentSpeed")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.074074075
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../QuickShotUnlock")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=609962054 instance=ExtResource("3_node")]
+offset_left = -118.0
+offset_top = -2519.0
+offset_right = 82.0
+offset_bottom = -2319.0
+Definition = ExtResource("combat_GrenadeDamage")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeRange")])
+
+[node name="GrenadeRange" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1933251953 instance=ExtResource("3_node")]
+offset_left = 137.0
+offset_top = -2245.0
+offset_right = 337.0
+offset_bottom = -2045.0
+Definition = ExtResource("combat_GrenadeRange")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 1.0
+MaxLevel = 8
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+
+[node name="GrenadeReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1414097013 instance=ExtResource("3_node")]
+offset_left = 142.0
+offset_top = -1973.0
+offset_right = 342.0
+offset_bottom = -1773.0
+Definition = ExtResource("combat_GrenadeReplenishmentSpeed")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeRange")])
+
+[node name="KnockbackForce" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=317818152 instance=ExtResource("3_node")]
+offset_left = -890.0
+offset_top = -1660.0
+offset_right = -690.0
+offset_bottom = -1460.0
+Definition = ExtResource("group1_KnockbackForce")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 20.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DashCooldownReduction")])
+
+[node name="ArmorPenetration" parent="TreeViewport/Canvas/TechNodes/Group1" unique_id=1087699294 instance=ExtResource("3_node")]
+offset_left = -538.0
+offset_top = -1978.0
+offset_right = -338.0
+offset_bottom = -1778.0
+Definition = ExtResource("group1_ArmorPenetration")
+OverrideGroupId = true
+GroupId = 1
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DashCooldownReduction")])
+
+[node name="Group2" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1720203063]
+position = Vector2(-1672, 0)
+
+[node name="BombThrowUnlock" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1427530872 instance=ExtResource("3_node")]
+offset_left = 2770.0
+offset_top = -980.0
+offset_right = 2970.0
+offset_bottom = -780.0
+Definition = ExtResource("combat_BombThrowUnlock")
+OverrideGroupId = true
+GroupId = 2
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+
+[node name="ArrowReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=535975336 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -2500.0
+offset_right = 1650.0
+offset_bottom = -2300.0
+Definition = ExtResource("combat_ArrowReplenishmentSpeed")
+NodeId = "Group2_ArrowReplenishmentSpeed"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.074074075
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group1/ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowCapacity"), NodePath("../MeleeDamage"), NodePath("../MaximumHealth"), NodePath("../MaximumStamina"), NodePath("../GrenadeCapacity"), NodePath("../DashCooldownReduction")])
+
+[node name="ArrowCapacity" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=351376534 instance=ExtResource("3_node")]
+offset_left = 1780.0
+offset_top = -2500.0
+offset_right = 1980.0
+offset_bottom = -2300.0
+Definition = ExtResource("26_arrow_capacity")
+NodeId = "Group2_ArrowCapacity"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 2.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowFlightSpeed")])
+
+[node name="ArrowFlightSpeed" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=912472640 instance=ExtResource("3_node")]
+offset_left = 2110.0
+offset_top = -2500.0
+offset_right = 2310.0
+offset_bottom = -2300.0
+Definition = ExtResource("combat_ArrowFlightSpeed")
+NodeId = "Group2_ArrowFlightSpeed"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 100.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1723048893 instance=ExtResource("3_node")]
+offset_left = 2440.0
+offset_top = -2500.0
+offset_right = 2640.0
+offset_bottom = -2300.0
+Definition = ExtResource("combat_ArrowDamage")
+NodeId = "Group2_ArrowDamage"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowFlightSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+
+[node name="ArrowPierce" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1834195941 instance=ExtResource("3_node")]
+offset_left = 2770.0
+offset_top = -2500.0
+offset_right = 2970.0
+offset_bottom = -2300.0
+Definition = ExtResource("group2_ArrowPierce")
+NodeId = "Group2_ArrowPierce"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=18291334 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -2120.0
+offset_right = 1650.0
+offset_bottom = -1920.0
+Definition = ExtResource("5_melee")
+NodeId = "Group2_MeleeDamage"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 4.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeAttackSpeed")])
+
+[node name="MeleeAttackSpeed" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=2041358228 instance=ExtResource("3_node")]
+offset_left = 1780.0
+offset_top = -2120.0
+offset_right = 1980.0
+offset_bottom = -1920.0
+Definition = ExtResource("25_melee_speed")
+NodeId = "Group2_MeleeAttackSpeed"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.1
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../CriticalDamage")])
+
+[node name="CriticalDamage" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=156032452 instance=ExtResource("3_node")]
+offset_left = 2110.0
+offset_top = -2120.0
+offset_right = 2310.0
+offset_bottom = -1920.0
+Definition = ExtResource("15_crit_damage")
+NodeId = "Group2_CriticalDamage"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.04
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeAttackSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeCriticalChance")])
+
+[node name="MeleeCriticalChance" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=90140984 instance=ExtResource("3_node")]
+offset_left = 2440.0
+offset_top = -2120.0
+offset_right = 2640.0
+offset_bottom = -1920.0
+Definition = ExtResource("14_crit_chance")
+NodeId = "Group2_MeleeCriticalChance"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../CriticalDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../KnockbackForce")])
+
+[node name="KnockbackForce" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=609251619 instance=ExtResource("3_node")]
+offset_left = 2770.0
+offset_top = -2120.0
+offset_right = 2970.0
+offset_bottom = -1920.0
+Definition = ExtResource("group1_KnockbackForce")
+NodeId = "Group2_KnockbackForce"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 20.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeCriticalChance")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1445389977 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -1740.0
+offset_right = 1650.0
+offset_bottom = -1540.0
+Definition = ExtResource("6_health")
+NodeId = "Group2_MaximumHealth"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 20.0
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1569211349 instance=ExtResource("3_node")]
+offset_left = 1780.0
+offset_top = -1740.0
+offset_right = 1980.0
+offset_bottom = -1540.0
+Definition = ExtResource("12_regen")
+NodeId = "Group2_HealthRegeneration"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.5
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+
+[node name="DamageReduction" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1259147361 instance=ExtResource("3_node")]
+offset_left = 2110.0
+offset_top = -1740.0
+offset_right = 2310.0
+offset_bottom = -1540.0
+Definition = ExtResource("13_reduction")
+NodeId = "Group2_DamageReduction"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArmorPenetration")])
+
+[node name="ArmorPenetration" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=851871928 instance=ExtResource("3_node")]
+offset_left = 2440.0
+offset_top = -1740.0
+offset_right = 2640.0
+offset_bottom = -1540.0
+Definition = ExtResource("group1_ArmorPenetration")
+NodeId = "Group2_ArmorPenetration"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MoveSpeed")])
+
+[node name="MoveSpeed" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1671400864 instance=ExtResource("3_node")]
+offset_left = 2770.0
+offset_top = -1740.0
+offset_right = 2970.0
+offset_bottom = -1540.0
+Definition = ExtResource("24_move_speed")
+NodeId = "Group2_MoveSpeed"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 20.0
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArmorPenetration")])
+
+[node name="MaximumStamina" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1177512247 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -1360.0
+offset_right = 1650.0
+offset_bottom = -1160.0
+Definition = ExtResource("7_stamina")
+NodeId = "Group2_MaximumStamina"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 3.0
+MaxLevel = 10
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ResourcePickupRange")])
+
+[node name="ResourcePickupRange" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1497232147 instance=ExtResource("3_node")]
+offset_left = 1780.0
+offset_top = -1360.0
+offset_right = 1980.0
+offset_bottom = -1160.0
+Definition = ExtResource("17_pickup_range")
+NodeId = "Group2_ResourcePickupRange"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 30.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumStamina")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier")])
+
+[node name="ResourceMultiplier" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=2129938008 instance=ExtResource("3_node")]
+offset_left = 2110.0
+offset_top = -1360.0
+offset_right = 2310.0
+offset_bottom = -1160.0
+Definition = ExtResource("16_resource_multiplier")
+NodeId = "Group2_ResourceMultiplier"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.05
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourcePickupRange")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../RareOreSpawnChance")])
+
+[node name="RareOreSpawnChance" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1297682488 instance=ExtResource("3_node")]
+offset_left = 2440.0
+offset_top = -1360.0
+offset_right = 2640.0
+offset_bottom = -1160.0
+Definition = ExtResource("18_rare_ore")
+NodeId = "Group2_RareOreSpawnChance"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.005
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../OreRefreshRate")])
+
+[node name="OreRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1630585262 instance=ExtResource("3_node")]
+offset_left = 2770.0
+offset_top = -1360.0
+offset_right = 2970.0
+offset_bottom = -1160.0
+Definition = ExtResource("19_ore_refresh")
+NodeId = "Group2_OreRefreshRate"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../RareOreSpawnChance")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../SmallMonsterRefreshRate")])
+
+[node name="SmallMonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=474990705 instance=ExtResource("3_node")]
+offset_left = 3100.0
+offset_top = -1360.0
+offset_right = 3300.0
+offset_bottom = -1160.0
+Definition = ExtResource("20_monster_refresh")
+NodeId = "Group2_SmallMonsterRefreshRate"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../OreRefreshRate")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/MaximumStamina")])
+
+[node name="GrenadeCapacity" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1030876678 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -980.0
+offset_right = 1650.0
+offset_bottom = -780.0
+Definition = ExtResource("27_grenade_capacity")
+NodeId = "Group2_GrenadeCapacity"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeReplenishmentSpeed")])
+
+[node name="GrenadeReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1519641275 instance=ExtResource("3_node")]
+offset_left = 1780.0
+offset_top = -980.0
+offset_right = 1980.0
+offset_bottom = -780.0
+Definition = ExtResource("combat_GrenadeReplenishmentSpeed")
+NodeId = "Group2_GrenadeReplenishmentSpeed"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeRange")])
+
+[node name="GrenadeRange" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1362707163 instance=ExtResource("3_node")]
+offset_left = 2110.0
+offset_top = -980.0
+offset_right = 2310.0
+offset_bottom = -780.0
+Definition = ExtResource("combat_GrenadeRange")
+NodeId = "Group2_GrenadeRange"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 1.0
+MaxLevel = 7
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1147701791 instance=ExtResource("3_node")]
+offset_left = 2440.0
+offset_top = -980.0
+offset_right = 2640.0
+offset_bottom = -780.0
+Definition = ExtResource("combat_GrenadeDamage")
+NodeId = "Group2_GrenadeDamage"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeRange")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../BombThrowUnlock")])
+
+[node name="DashCooldownReduction" parent="TreeViewport/Canvas/TechNodes/Group2" unique_id=1577432060 instance=ExtResource("3_node")]
+offset_left = 1450.0
+offset_top = -600.0
+offset_right = 1650.0
+offset_bottom = -400.0
+Definition = ExtResource("23_dash_cooldown")
+NodeId = "Group2_DashCooldownReduction"
+OverrideGroupId = true
+GroupId = 2
+ValuePerLevel = -0.06
+MaxLevel = 8
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+
+[node name="Group3" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1742207599]
+position = Vector2(-1840, -1238)
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=559654721 instance=ExtResource("3_node")]
+offset_left = 4800.0
+offset_top = -1608.0
+offset_right = 5000.0
+offset_bottom = -1408.0
+Definition = ExtResource("5_melee")
+NodeId = "Group3_MeleeDamage"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 6.72
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/HealthRegeneration")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1475885160 instance=ExtResource("3_node")]
+offset_left = 4470.0
+offset_top = -1278.0
+offset_right = 4670.0
+offset_bottom = -1078.0
+Definition = ExtResource("6_health")
+NodeId = "Group3_MaximumHealth"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 30.90909
+MaxLevel = 7
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/CriticalDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/HealthRegeneration"), NodePath("../../Group4/ArrowDamage")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1369495777 instance=ExtResource("3_node")]
+offset_left = 4800.0
+offset_top = -1278.0
+offset_right = 5000.0
+offset_bottom = -1078.0
+Definition = ExtResource("12_regen")
+NodeId = "Group3_HealthRegeneration"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.5
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/MeleeDamage"), NodePath("../../Group3/DamageReduction")])
+
+[node name="MaximumStamina" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=561679831 instance=ExtResource("3_node")]
+offset_left = 3810.0
+offset_top = -618.0
+offset_right = 4010.0
+offset_bottom = -418.0
+Definition = ExtResource("7_stamina")
+NodeId = "Group3_MaximumStamina"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 3.0
+MaxLevel = 10
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group2/SmallMonsterRefreshRate")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/OreRefreshRate")])
+
+[node name="DamageReduction" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=248902369 instance=ExtResource("3_node")]
+offset_left = 5130.0
+offset_top = -1278.0
+offset_right = 5330.0
+offset_bottom = -1078.0
+Definition = ExtResource("13_reduction")
+NodeId = "Group3_DamageReduction"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/HealthRegeneration")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ResourceMultiplier")])
+
+[node name="MeleeCriticalChance" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=325096590 instance=ExtResource("3_node")]
+offset_left = 4140.0
+offset_top = -948.0
+offset_right = 4340.0
+offset_bottom = -748.0
+Definition = ExtResource("14_crit_chance")
+NodeId = "Group3_MeleeCriticalChance"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.01
+MaxLevel = 7
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/OreRefreshRate")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/CriticalDamage")])
+
+[node name="CriticalDamage" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1929562918 instance=ExtResource("3_node")]
+offset_left = 4470.0
+offset_top = -948.0
+offset_right = 4670.0
+offset_bottom = -748.0
+Definition = ExtResource("15_crit_damage")
+NodeId = "Group3_CriticalDamage"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.04
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/MeleeCriticalChance")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/MaximumHealth")])
+
+[node name="ResourceMultiplier" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1129990983 instance=ExtResource("3_node")]
+offset_left = 5130.0
+offset_top = -948.0
+offset_right = 5330.0
+offset_bottom = -748.0
+Definition = ExtResource("16_resource_multiplier")
+NodeId = "Group3_ResourceMultiplier"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.05
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/DamageReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/RareOreSpawnChance")])
+
+[node name="RareOreSpawnChance" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=602513872 instance=ExtResource("3_node")]
+offset_left = 5460.0
+offset_top = -948.0
+offset_right = 5660.0
+offset_bottom = -748.0
+Definition = ExtResource("18_rare_ore")
+NodeId = "Group3_RareOreSpawnChance"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.005
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ResourceMultiplier")])
+
+[node name="OreRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=780112279 instance=ExtResource("3_node")]
+offset_left = 4140.0
+offset_top = -618.0
+offset_right = 4340.0
+offset_bottom = -418.0
+Definition = ExtResource("19_ore_refresh")
+NodeId = "Group3_OreRefreshRate"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/MaximumStamina")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/MeleeCriticalChance"), NodePath("../../Group3/DashCooldownReduction")])
+
+[node name="SmallMonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=560063538 instance=ExtResource("3_node")]
+offset_left = 5460.0
+offset_top = -618.0
+offset_right = 5660.0
+offset_bottom = -418.0
+Definition = ExtResource("20_monster_refresh")
+NodeId = "Group3_SmallMonsterRefreshRate"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowPierce")])
+
+[node name="DashCooldownReduction" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=861867364 instance=ExtResource("3_node")]
+offset_left = 4140.0
+offset_top = -288.0
+offset_right = 4340.0
+offset_bottom = -88.0
+Definition = ExtResource("23_dash_cooldown")
+NodeId = "Group3_DashCooldownReduction"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = -0.06
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/OreRefreshRate")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/KnockbackForce")])
+
+[node name="KnockbackForce" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1018349083 instance=ExtResource("3_node")]
+offset_left = 4470.0
+offset_top = -288.0
+offset_right = 4670.0
+offset_bottom = -88.0
+Definition = ExtResource("group1_KnockbackForce")
+NodeId = "Group3_KnockbackForce"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 20.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/DashCooldownReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowDamage")])
+
+[node name="ArmorPenetration" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1544763236 instance=ExtResource("3_node")]
+offset_left = 5130.0
+offset_top = -288.0
+offset_right = 5330.0
+offset_bottom = -88.0
+Definition = ExtResource("group1_ArmorPenetration")
+NodeId = "Group3_ArmorPenetration"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/GrenadeCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowCapacity"), NodePath("../../Group3/GrenadeReplenishmentSpeed")])
+
+[node name="ArrowCapacity" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=701287776 instance=ExtResource("3_node")]
+offset_left = 5460.0
+offset_top = -288.0
+offset_right = 5660.0
+offset_bottom = -88.0
+Definition = ExtResource("26_arrow_capacity")
+NodeId = "Group3_ArrowCapacity"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 2.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArmorPenetration")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/SmallMonsterRefreshRate")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1397662341 instance=ExtResource("3_node")]
+offset_left = 4470.0
+offset_top = 42.0
+offset_right = 4670.0
+offset_bottom = 242.0
+Definition = ExtResource("combat_ArrowDamage")
+NodeId = "Group3_ArrowDamage"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/KnockbackForce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowReplenishmentSpeed")])
+
+[node name="ArrowPierce" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1777479495 instance=ExtResource("3_node")]
+offset_left = 5790.0
+offset_top = -618.0
+offset_right = 5990.0
+offset_bottom = -418.0
+Definition = ExtResource("group2_ArrowPierce")
+NodeId = "Group3_ArrowPierce"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/SmallMonsterRefreshRate")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../InvincibleDashUnlock")])
+
+[node name="ArrowReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=2118110227 instance=ExtResource("3_node")]
+offset_left = 4800.0
+offset_top = 42.0
+offset_right = 5000.0
+offset_bottom = 242.0
+Definition = ExtResource("combat_ArrowReplenishmentSpeed")
+NodeId = "Group3_ArrowReplenishmentSpeed"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.074074075
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/GrenadeCapacity"), NodePath("../../Group3/GrenadeDamage")])
+
+[node name="GrenadeCapacity" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1873043437 instance=ExtResource("3_node")]
+offset_left = 5130.0
+offset_top = 42.0
+offset_right = 5330.0
+offset_bottom = 242.0
+Definition = ExtResource("27_grenade_capacity")
+NodeId = "Group3_GrenadeCapacity"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 1.0
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group3/ArmorPenetration")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=5615395 instance=ExtResource("3_node")]
+offset_left = 4800.0
+offset_top = 372.0
+offset_right = 5000.0
+offset_bottom = 572.0
+Definition = ExtResource("combat_GrenadeDamage")
+NodeId = "Group3_GrenadeDamage"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArrowReplenishmentSpeed")])
+
+[node name="GrenadeReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=235258416 instance=ExtResource("3_node")]
+offset_left = 4800.0
+offset_top = -618.0
+offset_right = 5000.0
+offset_bottom = -418.0
+Definition = ExtResource("combat_GrenadeReplenishmentSpeed")
+NodeId = "Group3_GrenadeReplenishmentSpeed"
+OverrideGroupId = true
+GroupId = 3
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/ArmorPenetration")])
+
+[node name="InvincibleDashUnlock" parent="TreeViewport/Canvas/TechNodes/Group3" unique_id=1475036152 instance=ExtResource("3_node")]
+offset_left = 6180.0
+offset_top = -623.0
+offset_right = 6380.0
+offset_bottom = -423.0
+Definition = ExtResource("invincible_dash")
+OverrideGroupId = true
+GroupId = 2
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+
+[node name="Group4" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1785876456]
+position = Vector2(-5511, -2979)
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=1186907944 instance=ExtResource("3_node")]
+offset_left = 6210.0
+offset_top = -618.0
+offset_right = 6410.0
+offset_bottom = -418.0
+Definition = ExtResource("5_melee")
+NodeId = "Group4_MeleeDamage"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 6.72
+MaxLevel = 8
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../../Group5/MeleeCriticalChance")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=528034266 instance=ExtResource("3_node")]
+offset_left = 6540.0
+offset_top = -948.0
+offset_right = 6740.0
+offset_bottom = -748.0
+Definition = ExtResource("6_health")
+NodeId = "Group4_MaximumHealth"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 30.90909
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=2015674205 instance=ExtResource("3_node")]
+offset_left = 6870.0
+offset_top = -1278.0
+offset_right = 7070.0
+offset_bottom = -1078.0
+Definition = ExtResource("12_regen")
+NodeId = "Group4_HealthRegeneration"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.5
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+
+[node name="DamageReduction" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=1351627115 instance=ExtResource("3_node")]
+offset_left = 6870.0
+offset_top = -948.0
+offset_right = 7070.0
+offset_bottom = -748.0
+Definition = ExtResource("13_reduction")
+NodeId = "Group4_DamageReduction"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../HealthRegeneration"), NodePath("../MaximumHealth")])
+
+[node name="MeleeCriticalChance" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=135432661 instance=ExtResource("3_node")]
+offset_left = 6540.0
+offset_top = -288.0
+offset_right = 6740.0
+offset_bottom = -88.0
+Definition = ExtResource("14_crit_chance")
+NodeId = "Group4_MeleeCriticalChance"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.01
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier")])
+
+[node name="CriticalDamage" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=155481946 instance=ExtResource("3_node")]
+offset_left = 6870.0
+offset_top = 42.0
+offset_right = 7070.0
+offset_bottom = 242.0
+Definition = ExtResource("15_crit_damage")
+NodeId = "Group4_CriticalDamage"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.04
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ResourceMultiplier")])
+
+[node name="ResourceMultiplier" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=904134278 instance=ExtResource("3_node")]
+offset_left = 6870.0
+offset_top = -288.0
+offset_right = 7070.0
+offset_bottom = -88.0
+Definition = ExtResource("16_resource_multiplier")
+NodeId = "Group4_ResourceMultiplier"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.05
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../CriticalDamage"), NodePath("../MeleeCriticalChance")])
+
+[node name="RareOreSpawnChance" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=739170161 instance=ExtResource("3_node")]
+offset_left = 7860.0
+offset_top = -948.0
+offset_right = 8060.0
+offset_bottom = -748.0
+Definition = ExtResource("18_rare_ore")
+NodeId = "Group4_RareOreSpawnChance"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.005
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../SmallMonsterRefreshRate")])
+
+[node name="OreRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=465828774 instance=ExtResource("3_node")]
+offset_left = 7530.0
+offset_top = -1278.0
+offset_right = 7730.0
+offset_bottom = -1078.0
+Definition = ExtResource("19_ore_refresh")
+NodeId = "Group4_OreRefreshRate"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../SmallMonsterRefreshRate")])
+
+[node name="SmallMonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=24948679 instance=ExtResource("3_node")]
+offset_left = 7530.0
+offset_top = -948.0
+offset_right = 7730.0
+offset_bottom = -748.0
+Definition = ExtResource("20_monster_refresh")
+NodeId = "Group4_SmallMonsterRefreshRate"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../OreRefreshRate"), NodePath("../RareOreSpawnChance")])
+
+[node name="ArmorPenetration" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=1088599905 instance=ExtResource("3_node")]
+offset_left = 8190.0
+offset_top = -618.0
+offset_right = 8390.0
+offset_bottom = -418.0
+Definition = ExtResource("group1_ArmorPenetration")
+NodeId = "Group4_ArmorPenetration"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowCapacity")])
+
+[node name="ArrowCapacity" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=584447720 instance=ExtResource("3_node")]
+offset_left = 7860.0
+offset_top = -288.0
+offset_right = 8060.0
+offset_bottom = -88.0
+Definition = ExtResource("26_arrow_capacity")
+NodeId = "Group4_ArrowCapacity"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 2.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArmorPenetration")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=1239599054 instance=ExtResource("3_node")]
+offset_left = 7530.0
+offset_top = 42.0
+offset_right = 7730.0
+offset_bottom = 242.0
+Definition = ExtResource("combat_ArrowDamage")
+NodeId = "Group4_ArrowDamage"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group3/MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+
+[node name="ArrowPierce" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=273860576 instance=ExtResource("3_node")]
+offset_left = 7530.0
+offset_top = -288.0
+offset_right = 7730.0
+offset_bottom = -88.0
+Definition = ExtResource("group2_ArrowPierce")
+NodeId = "Group4_ArrowPierce"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowCapacity"), NodePath("../GrenadeDamage")])
+
+[node name="ArrowReplenishmentSpeed" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=520399343 instance=ExtResource("3_node")]
+offset_left = 7200.0
+offset_top = -948.0
+offset_right = 7400.0
+offset_bottom = -748.0
+Definition = ExtResource("combat_ArrowReplenishmentSpeed")
+NodeId = "Group4_ArrowReplenishmentSpeed"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 0.074074075
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DamageReduction"), NodePath("../SmallMonsterRefreshRate")])
+
+[node name="GrenadeCapacity" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=108056239 instance=ExtResource("3_node")]
+offset_left = 7200.0
+offset_top = -618.0
+offset_right = 7400.0
+offset_bottom = -418.0
+Definition = ExtResource("27_grenade_capacity")
+NodeId = "Group4_GrenadeCapacity"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 1.0
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowReplenishmentSpeed")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group4" unique_id=1458997581 instance=ExtResource("3_node")]
+offset_left = 7200.0
+offset_top = -288.0
+offset_right = 7400.0
+offset_bottom = -88.0
+Definition = ExtResource("combat_GrenadeDamage")
+NodeId = "Group4_GrenadeDamage"
+OverrideGroupId = true
+GroupId = 4
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity"), NodePath("../ResourceMultiplier")])
+
+[node name="Group5" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1630779171]
+position = Vector2(-9478, -3173)
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=260643049 instance=ExtResource("3_node")]
+offset_left = 8930.0
+offset_top = -1100.0
+offset_right = 9130.0
+offset_bottom = -900.0
+Definition = ExtResource("5_melee")
+NodeId = "Group5_MeleeDamage"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 6.72
+MaxLevel = 6
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=1571525686 instance=ExtResource("3_node")]
+offset_left = 9260.0
+offset_top = -1100.0
+offset_right = 9460.0
+offset_bottom = -900.0
+Definition = ExtResource("6_health")
+NodeId = "Group5_MaximumHealth"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 30.90909
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=517589541 instance=ExtResource("3_node")]
+offset_left = 9590.0
+offset_top = -1100.0
+offset_right = 9790.0
+offset_bottom = -900.0
+Definition = ExtResource("12_regen")
+NodeId = "Group5_HealthRegeneration"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.5
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../DamageReduction")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+
+[node name="DamageReduction" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=684241855 instance=ExtResource("3_node")]
+offset_left = 9590.0
+offset_top = -770.0
+offset_right = 9790.0
+offset_bottom = -570.0
+Definition = ExtResource("13_reduction")
+NodeId = "Group5_DamageReduction"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.01
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeCriticalChance")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../HealthRegeneration")])
+
+[node name="MeleeCriticalChance" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=158296537 instance=ExtResource("3_node")]
+offset_left = 9590.0
+offset_top = -440.0
+offset_right = 9790.0
+offset_bottom = -240.0
+Definition = ExtResource("14_crit_chance")
+NodeId = "Group5_MeleeCriticalChance"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.01
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group4/MeleeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../DamageReduction"), NodePath("../GrenadeDamage")])
+
+[node name="CriticalDamage" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=547456347 instance=ExtResource("3_node")]
+offset_left = 9260.0
+offset_top = -110.0
+offset_right = 9460.0
+offset_bottom = 90.0
+Definition = ExtResource("15_crit_damage")
+NodeId = "Group5_CriticalDamage"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.04
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../OreRefreshRate")])
+
+[node name="ResourceMultiplier" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=727617244 instance=ExtResource("3_node")]
+offset_left = 8600.0
+offset_top = -1100.0
+offset_right = 8800.0
+offset_bottom = -900.0
+Definition = ExtResource("16_resource_multiplier")
+NodeId = "Group5_ResourceMultiplier"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.05
+MaxLevel = 4
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+
+[node name="OreRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=1749170721 instance=ExtResource("3_node")]
+offset_left = 8930.0
+offset_top = -110.0
+offset_right = 9130.0
+offset_bottom = 90.0
+Definition = ExtResource("19_ore_refresh")
+NodeId = "Group5_OreRefreshRate"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../CriticalDamage")])
+
+[node name="SmallMonsterRefreshRate" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=666255668 instance=ExtResource("3_node")]
+offset_left = 8600.0
+offset_top = -110.0
+offset_right = 8800.0
+offset_bottom = 90.0
+Definition = ExtResource("20_monster_refresh")
+NodeId = "Group5_SmallMonsterRefreshRate"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 0.05
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=108988984 instance=ExtResource("3_node")]
+offset_left = 8600.0
+offset_top = -440.0
+offset_right = 8800.0
+offset_bottom = -240.0
+Definition = ExtResource("combat_ArrowDamage")
+NodeId = "Group5_ArrowDamage"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../SmallMonsterRefreshRate")])
+
+[node name="ArrowPierce" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=1204304017 instance=ExtResource("3_node")]
+offset_left = 8600.0
+offset_top = -770.0
+offset_right = 8800.0
+offset_bottom = -570.0
+Definition = ExtResource("group2_ArrowPierce")
+NodeId = "Group5_ArrowPierce"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeCapacity")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowDamage"), NodePath("../ResourceMultiplier"), NodePath("../../Group6/GrenadeDamage")])
+
+[node name="GrenadeCapacity" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=531542182 instance=ExtResource("3_node")]
+offset_left = 8930.0
+offset_top = -770.0
+offset_right = 9130.0
+offset_bottom = -570.0
+Definition = ExtResource("27_grenade_capacity")
+NodeId = "Group5_GrenadeCapacity"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 1.0
+MaxLevel = 2
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group5" unique_id=1147119750 instance=ExtResource("3_node")]
+offset_left = 9590.0
+offset_top = -110.0
+offset_right = 9790.0
+offset_bottom = 90.0
+Definition = ExtResource("combat_GrenadeDamage")
+NodeId = "Group5_GrenadeDamage"
+OverrideGroupId = true
+GroupId = 5
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MeleeCriticalChance")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../CriticalDamage")])
+
+[node name="Group6" type="Node2D" parent="TreeViewport/Canvas/TechNodes" unique_id=1212126123]
+position = Vector2(-13003, -3147)
+
+[node name="MeleeDamage" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=1365864122 instance=ExtResource("3_node")]
+offset_left = 10140.0
+offset_top = -770.0
+offset_right = 10340.0
+offset_bottom = -570.0
+Definition = ExtResource("5_melee")
+NodeId = "Group6_MeleeDamage"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 6.72
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+
+[node name="MaximumHealth" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=1621460434 instance=ExtResource("3_node")]
+offset_left = 10470.0
+offset_top = -440.0
+offset_right = 10670.0
+offset_bottom = -240.0
+Definition = ExtResource("6_health")
+NodeId = "Group6_MaximumHealth"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 30.90909
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowPierce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MeleeDamage")])
+
+[node name="HealthRegeneration" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=93624255 instance=ExtResource("3_node")]
+offset_left = 10800.0
+offset_top = -110.0
+offset_right = 11000.0
+offset_bottom = 90.0
+Definition = ExtResource("12_regen")
+NodeId = "Group6_HealthRegeneration"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 0.5
+MaxLevel = 3
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="ArrowDamage" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=1343004971 instance=ExtResource("3_node")]
+offset_left = 11130.0
+offset_top = -440.0
+offset_right = 11330.0
+offset_bottom = -240.0
+Definition = ExtResource("combat_ArrowDamage")
+NodeId = "Group6_ArrowDamage"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 7.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../GrenadeDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowPierce"), NodePath("../HealthRegeneration")])
+
+[node name="ArrowPierce" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=12011429 instance=ExtResource("3_node")]
+offset_left = 10800.0
+offset_top = -770.0
+offset_right = 11000.0
+offset_bottom = -570.0
+Definition = ExtResource("group2_ArrowPierce")
+NodeId = "Group6_ArrowPierce"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 1.0
+MaxLevel = 1
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../MaximumHealth")])
+
+[node name="GrenadeDamage" parent="TreeViewport/Canvas/TechNodes/Group6" unique_id=645699420 instance=ExtResource("3_node")]
+offset_left = 11460.0
+offset_top = -770.0
+offset_right = 11660.0
+offset_bottom = -570.0
+Definition = ExtResource("combat_GrenadeDamage")
+NodeId = "Group6_GrenadeDamage"
+OverrideGroupId = true
+GroupId = 6
+ValuePerLevel = 10.0
+MaxLevel = 5
+PrerequisiteTechNodes = Array[NodePath]([NodePath("../../Group5/ArrowPierce")])
+SubsequentTechNodes = Array[NodePath]([NodePath("../ArrowDamage")])
+
+[node name="ResourceBar" type="PanelContainer" parent="." unique_id=449734723]
+z_index = 90
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="ResourceBar" unique_id=55123883]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="ResourceList" type="HBoxContainer" parent="ResourceBar/Margin" unique_id=1778215581]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TooltipPanel" type="PanelContainer" parent="." unique_id=189864318]
+unique_name_in_owner = true
+z_index = 100
+custom_minimum_size = Vector2(400, 170)
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 170.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
+
+[node name="Margin" type="MarginContainer" parent="TooltipPanel" unique_id=925326883]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="TooltipPanel/Margin" unique_id=1485194451]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TooltipTitle" type="Label" parent="TooltipPanel/Margin/Content" unique_id=574760172]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "节点 (0/1)"
+
+[node name="TooltipDescription" type="Label" parent="TooltipPanel/Margin/Content" unique_id=1200129009]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 19
+text = "描述"
+autowrap_mode = 2
+
+[node name="BottomActions" type="HBoxContainer" parent="." unique_id=839114615]
+z_index = 110
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -308.0
+offset_top = -96.0
+offset_right = 292.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="ExitButton" type="Button" parent="BottomActions" unique_id=565102543]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 61)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_button1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button1")
+text = "返回"
+
+[node name="ContinueButton" type="Button" parent="BottomActions" unique_id=1347661342]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 61)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_button2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button2")
+text = "继续"
+
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillLightning"]
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillPoison"]
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillSniper"]
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillGreatsword"]
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillHammer"]
+[editable path="TreeViewport/Canvas/TechNodes/Skill/SkillTower"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropMixedPickup"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropEnergyPotion"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropSpinningFire"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropHealthPack"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropShield"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropAttackSpeedBuff"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropStimulant"]
+[editable path="TreeViewport/Canvas/TechNodes/Item/DropLifeSteal"]

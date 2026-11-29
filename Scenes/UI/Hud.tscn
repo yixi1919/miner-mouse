@@ -1,0 +1,445 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/HudController.cs" id="1_hud"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/hub 外边框整体.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/hub bar 背景.png" id="3_bar_background"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/hub bar填充 红.png" id="4_health_fill"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/hub bar填充 蓝.png" id="5_stamina_fill"]
+[ext_resource type="Texture2D" path="res://Art/UI/资源/icon/资源图标 钱币.png" id="6_coin"]
+[ext_resource type="Texture2D" path="res://Art/UI/资源/icon/资源图标 宝石.png" id="7_gem"]
+[ext_resource type="Texture2D" path="res://Art/UI/资源/icon/资源图标 魔法微粒.png" id="8_magic"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框 当前使用.png" id="9_slot_selected"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框 当前未使用.png" id="10_slot_empty"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框图标 稿子.png" id="11_pickaxe"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/无限.png" id="12_infinity"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框图标 弓箭.png" id="13_bow"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框图标 炸弹.png" id="14_bomb"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 20.0
+offset_right = 160.0
+offset_bottom = 60.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+color = Color(0.02, 0.025, 0.035, 0.78)
+mouse_filter = 2
+
+[node name="Stats" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "HP: 0 / 0"
+
+[node name="RemainingTimeLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 26
+text = "剩余时间: 00:00"
+horizontal_alignment = 1
+
+[node name="CoinLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "金币: 0"
+
+[node name="GemLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "宝石: 0"
+
+[node name="MagicParticleLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "魔法微粒: 0"
+
+[node name="ArrowLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "箭矢: 0"
+
+[node name="GrenadeLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "手雷: 0"
+
+[node name="MeleeDamageLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "近战伤害: 0"
+
+[node name="AttackCooldownLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "攻击间隔: 0.00s"
+
+[node name="MoveSpeedLabel" type="Label" parent="MarginContainer/Stats"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "移动速度: 0"
+
+[node name="LeftStatus" type="Control" parent="."]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 865.0
+offset_bottom = 352.0
+scale = Vector2(0.455, 0.455)
+mouse_filter = 2
+
+[node name="HealthBackground" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_left = 396.0
+offset_top = 78.0
+offset_right = 797.0
+offset_bottom = 126.0
+mouse_filter = 2
+texture = ExtResource("3_bar_background")
+
+[node name="HealthFillMask" type="Control" parent="LeftStatus"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+offset_left = 396.0
+offset_top = 80.0
+offset_right = 797.0
+offset_bottom = 125.0
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="LeftStatus/HealthFillMask"]
+layout_mode = 1
+offset_right = 401.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("4_health_fill")
+
+[node name="StaminaBackground" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_left = 396.0
+offset_top = 158.0
+offset_right = 797.0
+offset_bottom = 206.0
+mouse_filter = 2
+texture = ExtResource("3_bar_background")
+
+[node name="TimeFillMask" type="Control" parent="LeftStatus"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+offset_left = 396.0
+offset_top = 160.0
+offset_right = 797.0
+offset_bottom = 205.0
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="LeftStatus/TimeFillMask"]
+layout_mode = 1
+offset_right = 401.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("5_stamina_fill")
+
+[node name="Frame" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_right = 845.0
+offset_bottom = 332.0
+mouse_filter = 2
+texture = ExtResource("2_frame")
+
+[node name="HealthValue" type="Label" parent="LeftStatus"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 440.0
+offset_top = 82.0
+offset_right = 750.0
+offset_bottom = 123.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_font_sizes/font_size = 27
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeValue" type="Label" parent="LeftStatus"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 440.0
+offset_top = 162.0
+offset_right = 750.0
+offset_bottom = 203.0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_font_sizes/font_size = 27
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_left = 323.0
+offset_top = 254.0
+offset_right = 361.0
+offset_bottom = 294.0
+mouse_filter = 2
+texture = ExtResource("6_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinAmount" type="Label" parent="LeftStatus"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 365.0
+offset_top = 255.0
+offset_right = 443.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 31
+text = "0"
+vertical_alignment = 1
+
+[node name="GemIcon" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_left = 466.0
+offset_top = 251.0
+offset_right = 501.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = ExtResource("7_gem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GemAmount" type="Label" parent="LeftStatus"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 510.0
+offset_top = 255.0
+offset_right = 586.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 31
+text = "0"
+vertical_alignment = 1
+
+[node name="MagicParticleIcon" type="TextureRect" parent="LeftStatus"]
+layout_mode = 1
+offset_left = 608.0
+offset_top = 251.0
+offset_right = 644.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = ExtResource("8_magic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MagicParticleAmount" type="Label" parent="LeftStatus"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 650.0
+offset_top = 255.0
+offset_right = 750.0
+offset_bottom = 297.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 31
+text = "0"
+vertical_alignment = 1
+
+[node name="RightSlots" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -427.0
+offset_top = 20.0
+offset_right = 25.0
+offset_bottom = 150.0
+scale = Vector2(0.9, 0.9)
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="PickaxeSlot" type="Control" parent="RightSlots"]
+custom_minimum_size = Vector2(110, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="RightSlots/PickaxeSlot"]
+layout_mode = 1
+offset_right = 110.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("9_slot_selected")
+expand_mode = 1
+
+[node name="PickaxeIcon" type="TextureRect" parent="RightSlots/PickaxeSlot"]
+layout_mode = 1
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 85.0
+offset_bottom = 87.0
+mouse_filter = 2
+texture = ExtResource("11_pickaxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Unlimited" type="TextureRect" parent="RightSlots/PickaxeSlot"]
+layout_mode = 1
+offset_left = 37.0
+offset_top = 88.0
+offset_right = 73.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("12_infinity")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BowSlot" type="Control" parent="RightSlots"]
+custom_minimum_size = Vector2(110, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="RightSlots/BowSlot"]
+layout_mode = 1
+offset_right = 110.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("10_slot_empty")
+expand_mode = 1
+
+[node name="GrenadeSlot" type="Control" parent="RightSlots"]
+custom_minimum_size = Vector2(110, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="RightSlots/GrenadeSlot"]
+layout_mode = 1
+offset_right = 110.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("10_slot_empty")
+expand_mode = 1
+
+[node name="MagicSlot" type="Control" parent="RightSlots"]
+custom_minimum_size = Vector2(110, 130)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="RightSlots/MagicSlot"]
+layout_mode = 1
+offset_right = 110.0
+offset_bottom = 130.0
+mouse_filter = 2
+texture = ExtResource("10_slot_empty")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="RightSlots/BowSlot"]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 85.0
+offset_bottom = 87.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("13_bow")
+
+[node name="Amount" type="Label" parent="RightSlots/BowSlot"]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 100.0
+offset_bottom = 119.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 29
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="RightSlots/GrenadeSlot"]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 85.0
+offset_bottom = 87.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("14_bomb")
+
+[node name="Amount" type="Label" parent="RightSlots/GrenadeSlot"]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 100.0
+offset_bottom = 119.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 29
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="RightSlots/MagicSlot"]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 85.0
+offset_bottom = 87.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="RightSlots/MagicSlot"]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 100.0
+offset_bottom = 119.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 29
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

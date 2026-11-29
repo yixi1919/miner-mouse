@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://bcn3a288n4yd0"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropAttackSpeedBuff"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "攻速buff"
+Description = "拾取后10秒内攻速增加50%。"
+GroupId = 5
+StartsAvailable = true
+UpgradeType = 49

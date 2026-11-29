@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Simple/SimpleProjectile.tscn" id="template"]
+[ext_resource type="Texture2D" path="res://Art/Sprite/怪物/小怪/场景1 森林/Projectiles/PurpleOrb.png" id="art"]
+
+[node name="ForestPurpleOrbProjectile" instance=ExtResource("template")]
+AccentColor = Color(0.65, 0.28, 1, 1)
+z_index = 3050
+z_as_relative = false
+
+[node name="PlaceholderVisual" parent="." index="0"]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+scale = Vector2(0.4, 0.4)

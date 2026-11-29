@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://b85sii66sktbw"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropMixedPickup"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "混合"
+Description = "随机掉落已解锁道具：能量药剂、转转火、血包、护盾、攻速buff、无敌冲刺、兴奋剂、箭塔、饮血。"
+GroupId = 0
+StartsAvailable = true
+UpgradeType = 52

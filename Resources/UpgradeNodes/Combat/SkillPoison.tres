@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://bp5kb81f85exe"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "SkillPoison"
+Kind = 1
+ChoiceGroup = "active_skill"
+ChoiceCategory = 2
+Title = "毒雾"
+Description = "F：毒雾。消耗 3 能量，CD 1 秒。左键永久解锁；右键装备或取消，同类只选一个，局内无法换装。"
+GroupId = 2
+StartsAvailable = true
+UpgradeType = 54
+ActiveSkill = 2

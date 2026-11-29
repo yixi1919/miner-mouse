@@ -1,0 +1,26 @@
+Godot Engine v4.7.stable.mono.official.5b4e0cb0f - https://godotengine.org
+
+ERROR: Cannot instantiate C# script because the associated class could not be found. Script: 'res://Scripts/Enemies/Small/AttackProfiles/RangedAttackProfile.cs'. Make sure the script exists and contains a class definition with a name that matches the filename of the script exactly (it's case-sensitive).
+   at: can_instantiate (modules/mono/csharp_script.cpp:2358)
+ERROR: Cannot instantiate C# script because the associated class could not be found. Script: 'res://Scripts/Enemies/Small/Traits/PoisonOnHitTrait.cs'. Make sure the script exists and contains a class definition with a name that matches the filename of the script exactly (it's case-sensitive).
+   at: can_instantiate (modules/mono/csharp_script.cpp:2358)
+ERROR: Attempted to assign an object into a TypedArray, that does not inherit from 'CSharpScript'.
+   at: _internal_validate_object (./core/variant/container_type_validate.h:130)
+ERROR: Unable to convert array index 0 from "Object" to "Object".
+   at: assign (core/variant/array.cpp:238)
+ERROR: Node not found: "ContactDamageArea" (relative to "/root/SimpleEnemy").
+   at: get_node (scene/main/node.cpp:1975)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_1_914(nint, nint, Godot.NativeInterop.godot_node_path) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:8079)
+       [1] Godot.Node Godot.Node.GetNode(Godot.NodePath) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:962)
+       [2] T Godot.Node.GetNode<T>(Godot.NodePath) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/NodeExtensions.cs:47)
+       [3] void MinerMouse.Enemies.SimpleEnemy._Ready() (E:\godot project\矿鼠\矿鼠\Scripts\Enemies\Small\SimpleEnemy.cs:19)
+       [4] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2660)
+       [5] bool Godot.CanvasItem.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/CanvasItem.cs:1845)
+       [6] bool Godot.Node2D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node2D.cs:557)
+       [7] bool Godot.CollisionObject2D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/CollisionObject2D.cs:734)
+       [8] bool Godot.PhysicsBody2D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/PhysicsBody2D.cs:122)
+       [9] bool Godot.CharacterBody2D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/CharacterBody2D.cs:797)
+       [10] bool MinerMouse.Enemies.BaseEnemy.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (E:\godot project\矿鼠\矿鼠\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.ScriptMethodsGenerator\MinerMouse.Enemies.BaseEnemy_ScriptMethods.generated.cs:130)
+       [11] bool MinerMouse.Enemies.SimpleEnemy.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (E:\godot project\矿鼠\矿鼠\.godot\mono\temp\obj\Debug\Godot.SourceGenerators\Godot.SourceGenerators.ScriptMethodsGenerator\MinerMouse.Enemies.SimpleEnemy_ScriptMethods.generated.cs:60)
+       [12] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)

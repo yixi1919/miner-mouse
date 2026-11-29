@@ -1,0 +1,23 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c2a4clldc33ow"
+
+[deps]
+
+files=["res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.E:\\godot project\\矿鼠\\矿鼠\\MinerMouse.csproj.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.0.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.0.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.无法解析 SDK“Godot.NET.Sdk”。下面的探测消息中正好有一条指示我们无法解析 SDK 的原因。调查并解决该消息以正确指定 SDK。
+  SDK 解析程序“Microsoft.DotNet.MSBuildWorkloadSdkResolver”返回 null。
+  Failed to load NuGet settings. Value cannot be null. (Parameter 'path1').translation"]
+
+source_file="res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.csv"
+dest_files=["res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.E:\\godot project\\矿鼠\\矿鼠\\MinerMouse.csproj.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.0.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.0.translation", "res://Godot/mono/build_logs/be5873ddc866e1a8582062e96df33696_Debug/msbuild_issues.无法解析 SDK“Godot.NET.Sdk”。下面的探测消息中正好有一条指示我们无法解析 SDK 的原因。调查并解决该消息以正确指定 SDK。
+  SDK 解析程序“Microsoft.DotNet.MSBuildWorkloadSdkResolver”返回 null。
+  Failed to load NuGet settings. Value cannot be null. (Parameter 'path1').translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/GrenadeProjectile.cs" id="1_grenade"]
+[ext_resource type="Resource" path="res://Resources/Weapons/DefaultGrenadeProjectileConfig.tres" id="2_config"]
+[ext_resource type="Script" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="3_depth"]
+[ext_resource type="Texture2D" path="res://Art/UI/游戏内hub/操作提示框图标 炸弹.png" id="4_art"]
+
+[node name="GrenadeProjectile" type="Node2D" groups=["grenade_projectile"]]
+script = ExtResource("1_grenade")
+Config = ExtResource("2_config")
+
+[node name="GrenadeVisual" type="Sprite2D" parent="."]
+texture = ExtResource("4_art")
+scale = Vector2(0.8485281, 0.8485281)
+
+[node name="ExplosionVisual" type="AnimatedSprite2D" parent="."]
+z_index = 20
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("3_depth")
+SortOriginPath = NodePath("../SortAnchor")
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(3, 28.3)

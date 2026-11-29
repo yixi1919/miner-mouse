@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MeleeAttackProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/AttackProfiles/MeleeAttackProfile.cs" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+HitboxPath = NodePath("MeleeHitbox")

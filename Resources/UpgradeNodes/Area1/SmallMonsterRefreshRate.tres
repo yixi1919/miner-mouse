@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://clunax7o15obg"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqcwqnse8jjhy" path="res://Art/UI/图标/小怪刷新.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "SmallMonsterRefreshRate"
+Title = "全局小怪刷新"
+Icon = ExtResource("2_icon")
+Description = "提高所有场景的小怪刷新速度；可与场景专属刷新科技叠加。"
+MaxLevel = 10
+ProvidesUpgrade = true
+UpgradeType = 13

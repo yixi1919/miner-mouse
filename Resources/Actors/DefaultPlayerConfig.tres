@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://buw8ojmkehu34"]
+
+[ext_resource type="Script" uid="uid://c8w5du4by3ihv" path="res://Scripts/Player/PlayerConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")

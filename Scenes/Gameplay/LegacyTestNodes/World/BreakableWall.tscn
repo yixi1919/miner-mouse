@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/BreakableWall.cs" id="1_wall"]
+[ext_resource type="Resource" path="res://Resources/World/BreakableWallConfig.tres" id="2_config"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(48, 160)
+
+[node name="BreakableWall" type="StaticBody2D" groups=["destructible", "destructible_wall"]]
+script = ExtResource("1_wall")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, -80, 24, -80, 24, 80, -24, 80)
+color = Color(0.38, 0.34, 0.3, 1)
+
+[node name="Crack" type="Line2D" parent="."]
+points = PackedVector2Array(-8, -70, 7, -35, -5, 0, 10, 30, -6, 72)
+width = 3.0
+default_color = Color(0.18, 0.16, 0.14, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wall")

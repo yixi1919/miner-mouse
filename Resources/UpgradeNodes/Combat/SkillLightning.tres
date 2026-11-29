@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://cugelbd4l6ptp"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "SkillLightning"
+Kind = 1
+ChoiceGroup = "active_skill"
+ChoiceCategory = 2
+Title = "闪电"
+Description = "F：闪电。消耗 2 能量，CD 1 秒。左键永久解锁；右键装备或取消，同类只选一个，局内无法换装。"
+GroupId = 4
+StartsAvailable = true
+UpgradeType = 53
+ActiveSkill = 1

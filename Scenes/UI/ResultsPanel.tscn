@@ -1,0 +1,134 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/ResultsPanelController.cs" id="1_panel"]
+
+[node name="ResultsPanel" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.025, 0, 0.82)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(560, 650)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="Stats" type="GridContainer" parent="CenterContainer/PanelContainer/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 8
+
+[node name="TimeLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "通关时间"
+[node name="TimeValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00.00"
+[node name="CoinsLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "获得金币"
+[node name="CoinsValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="MagicLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "获得魔法微粒"
+[node name="MagicValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="NormalKillsLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "击杀普通敌人数"
+[node name="NormalKillsValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="EliteKillsLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "击杀精英数"
+[node name="EliteKillsValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="OresLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "破坏矿石数量"
+[node name="OresValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="CratesLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "破坏箱子数量"
+[node name="CratesValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="ArrowsLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "使用箭矢数量"
+[node name="ArrowsValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+[node name="GrenadesLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+layout_mode = 2
+text = "使用手雷数量"
+[node name="GrenadesValue" type="Label" parent="CenterContainer/PanelContainer/Margin/Content/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/PanelContainer/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "重新开始"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/PanelContainer/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "返回主菜单"

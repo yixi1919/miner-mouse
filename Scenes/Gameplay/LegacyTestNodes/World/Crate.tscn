@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bjkhmvyrruj6p" path="res://Scripts/World/Crate.cs" id="1_crate"]
+[ext_resource type="Resource" path="res://Resources/World/CrateConfig.tres" id="2_config"]
+[ext_resource type="Script" uid="uid://drrksdvanr873" path="res://Scripts/Economy/CoinDropper.cs" id="3_dropper"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/LegacyTestNodes/World/CoinPickup.tscn" id="4_coin"]
+[ext_resource type="Script" uid="uid://b0lekeg5nn2vq" path="res://Scripts/Economy/ArrowAmmoDropper.cs" id="5_arrow_dropper"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/LegacyTestNodes/World/ArrowAmmoPickup.tscn" id="6_arrow_pickup"]
+[ext_resource type="Script" uid="uid://ba104fpgwseo4" path="res://Scripts/Economy/GrenadeAmmoDropper.cs" id="7_grenade_dropper"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/LegacyTestNodes/World/GrenadeAmmoPickup.tscn" id="8_grenade_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(38, 38)
+
+[node name="Crate" type="StaticBody2D" groups=["destructible", "crate"]]
+script = ExtResource("1_crate")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-19, -19, 19, -19, 19, 19, -19, 19)
+color = Color(0.48, 0.27, 0.1, 1)
+
+[node name="CrossA" type="Line2D" parent="."]
+points = PackedVector2Array(-15, -15, 15, 15)
+width = 3.0
+default_color = Color(0.25, 0.12, 0.04, 1)
+
+[node name="CrossB" type="Line2D" parent="."]
+points = PackedVector2Array(15, -15, -15, 15)
+width = 3.0
+default_color = Color(0.25, 0.12, 0.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="CoinDropper" type="Node" parent="."]
+script = ExtResource("3_dropper")
+CoinPickupScene = ExtResource("4_coin")
+MinimumCount = 2
+MaximumCount = 4
+ScatterRadius = 40.0
+
+[node name="ArrowAmmoDropper" type="Node" parent="."]
+script = ExtResource("5_arrow_dropper")
+PickupScene = ExtResource("6_arrow_pickup")
+DropChance = 0.35
+Amount = 2
+ScatterRadius = 24.0
+
+[node name="GrenadeAmmoDropper" type="Node" parent="."]
+script = ExtResource("7_grenade_dropper")
+PickupScene = ExtResource("8_grenade_pickup")
+DropChance = 0.15
+Amount = 1
+ScatterRadius = 24.0

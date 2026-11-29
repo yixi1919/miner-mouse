@@ -1,0 +1,150 @@
+[gd_resource type="Resource" script_class="RandomSpawnConfig" format=3 uid="uid://chyh363ns1smf"]
+
+[ext_resource type="Script" uid="uid://b3hj2f150euou" path="res://Scripts/World/Generation/RandomSpawnConfig.cs" id="1_config"]
+[ext_resource type="Script" uid="uid://crdtldk3k6wqn" path="res://Scripts/World/Generation/RandomSpawnEntry.cs" id="2_entry"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/MeadowRock.tscn" id="3_rock"]
+[ext_resource type="PackedScene" uid="uid://bnju02amk313p" path="res://Scenes/Gameplay/Enemy/Scene1/ForestBee.tscn" id="4_sufj1"]
+[ext_resource type="Script" uid="uid://ckfhhhbgtidxu" path="res://Scripts/World/Generation/RandomSpawnPool.cs" id="5_pool"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestGreenSlime.tscn" id="5_uu7xv"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestMandrake.tscn" id="6_24rty"]
+[ext_resource type="PackedScene" uid="uid://ctgd1wyqebash" path="res://Scenes/Gameplay/Enemy/Scene1/ForestMushroom.tscn" id="7_v3yd3"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestPurpleSlime.tscn" id="8_k65om"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Grass/Scene1/GrassA.tscn" id="grassA"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Grass/Scene1/GrassB.tscn" id="grassB"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Grass/Scene1/GrassC.tscn" id="grassC"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/CommonRockA.tscn" id="ore_CommonRockA"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/CommonRockB.tscn" id="ore_CommonRockB"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/CommonRockC.tscn" id="ore_CommonRockC"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/LargeGoldBoulder.tscn" id="prop_LargeGoldBoulder"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/LargeStoneWall.tscn" id="prop_LargeStoneWall"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/WoodBarrel.tscn" id="prop_WoodBarrel"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/Scene1/WoodCrate.tscn" id="prop_WoodCrate"]
+
+[sub_resource type="Resource" id="Entry_CommonRockA"]
+script = ExtResource("2_entry")
+DisplayName = "普通矿·圆石"
+Scene = ExtResource("ore_CommonRockA")
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Entry_CommonRockB"]
+script = ExtResource("2_entry")
+DisplayName = "普通矿·棱石"
+Scene = ExtResource("ore_CommonRockB")
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Entry_CommonRockC"]
+script = ExtResource("2_entry")
+DisplayName = "普通矿·扁石"
+Scene = ExtResource("ore_CommonRockC")
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="RandomSpawnEntry_rock"]
+script = ExtResource("2_entry")
+DisplayName = "稀有金矿"
+Scene = ExtResource("3_rock")
+Weight = 9.0
+IsRare = true
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Entry_WoodCrate"]
+script = ExtResource("2_entry")
+DisplayName = "木箱"
+Scene = ExtResource("prop_WoodCrate")
+Weight = 0.15
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Entry_WoodBarrel"]
+script = ExtResource("2_entry")
+DisplayName = "木桶"
+Scene = ExtResource("prop_WoodBarrel")
+Weight = 0.35
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Entry_LargeStoneWall"]
+script = ExtResource("2_entry")
+DisplayName = "大块石墙"
+Scene = ExtResource("prop_LargeStoneWall")
+Weight = 3.0
+IsRare = true
+ClearanceCells = 2
+FootprintRadiusCells = 1
+
+[sub_resource type="Resource" id="Entry_LargeGoldBoulder"]
+script = ExtResource("2_entry")
+DisplayName = "镶金巨石"
+Scene = ExtResource("prop_LargeGoldBoulder")
+IsRare = true
+ClearanceCells = 2
+FootprintRadiusCells = 1
+
+[sub_resource type="Resource" id="RandomSpawnPool_rocks"]
+script = ExtResource("5_pool")
+InitialCount = 81
+SpawnRatePerMinute = 12.0
+MaximumAlive = 135
+BaseRareSpawnChance = 0.08
+Entries = Array[ExtResource("2_entry")]([SubResource("Entry_CommonRockA"), SubResource("Entry_CommonRockB"), SubResource("Entry_CommonRockC"), SubResource("RandomSpawnEntry_rock"), SubResource("Entry_WoodCrate"), SubResource("Entry_WoodBarrel"), SubResource("Entry_LargeStoneWall"), SubResource("Entry_LargeGoldBoulder")])
+
+[sub_resource type="Resource" id="RandomSpawnEntry_monster"]
+script = ExtResource("2_entry")
+DisplayName = "绿史莱姆"
+Scene = ExtResource("4_sufj1")
+InitialSpawnOutsideView = true
+MinimumPlayerDistanceCells = 8
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Resource_7v1sa"]
+script = ExtResource("2_entry")
+Scene = ExtResource("5_uu7xv")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_tycsc"]
+script = ExtResource("2_entry")
+Scene = ExtResource("6_24rty")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_6rb0s"]
+script = ExtResource("2_entry")
+Scene = ExtResource("7_v3yd3")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_ln8t4"]
+script = ExtResource("2_entry")
+Scene = ExtResource("8_k65om")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="RandomSpawnPool_monsters"]
+script = ExtResource("5_pool")
+Kind = 1
+InitialCount = 2
+SpawnRatePerMinute = 1.5
+MaximumAlive = 10
+Entries = Array[ExtResource("2_entry")]([SubResource("RandomSpawnEntry_monster"), SubResource("Resource_7v1sa"), SubResource("Resource_tycsc"), SubResource("Resource_6rb0s"), SubResource("Resource_ln8t4")])
+
+[sub_resource type="Resource" id="GrassEntryA"]
+script = ExtResource("2_entry")
+DisplayName = "草墩A"
+Scene = ExtResource("grassA")
+
+[sub_resource type="Resource" id="GrassEntryB"]
+script = ExtResource("2_entry")
+DisplayName = "草墩B"
+Scene = ExtResource("grassB")
+
+[sub_resource type="Resource" id="GrassEntryC"]
+script = ExtResource("2_entry")
+DisplayName = "草墩C"
+Scene = ExtResource("grassC")
+
+[sub_resource type="Resource" id="GrassPool"]
+script = ExtResource("5_pool")
+InitialCount = 96
+SpawnRatePerMinute = 2.0
+MaximumAlive = 96
+Entries = Array[ExtResource("2_entry")]([SubResource("GrassEntryA"), SubResource("GrassEntryB"), SubResource("GrassEntryC")])
+
+[resource]
+script = ExtResource("1_config")
+Pools = Array[ExtResource("5_pool")]([SubResource("RandomSpawnPool_rocks"), SubResource("RandomSpawnPool_monsters"), SubResource("GrassPool")])
+PositionSearchAttempts = 160
+RegionId = 1

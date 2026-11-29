@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://cmtorwfojh7cx"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "SkillSniper"
+Kind = 1
+ChoiceGroup = "active_skill"
+ChoiceCategory = 2
+Title = "狙击"
+Description = "F：狙击。消耗 4 能量，CD 1 秒。左键永久解锁；右键装备或取消，同类只选一个，局内无法换装。"
+GroupId = 6
+StartsAvailable = true
+UpgradeType = 55
+ActiveSkill = 3

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TechDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://Art/UI/图标/手雷恢复.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "GrenadeReplenishmentSpeed"
+Title = "手雷恢复"
+Icon = ExtResource("2_icon")
+Description = "提高手雷数量每秒恢复的速度。"
+MaxLevel = 6
+LevelCosts = Array[int]([1])
+GroupId = 1
+ProvidesUpgrade = true
+UpgradeType = 32
+

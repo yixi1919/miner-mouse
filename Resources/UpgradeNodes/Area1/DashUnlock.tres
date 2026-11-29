@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://ck0f8qiiyyvog"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://im1our6iq3ve" path="res://Art/UI/图标/冲刺.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "DashUnlock"
+Kind = 1
+ChoiceCategory = 2
+ActiveSkill = 7
+Title = "冲刺"
+Icon = ExtResource("2_icon")
+Description = "解锁后右键装备，按方向键与 F 发动八方向冲刺，普通冲刺没有无敌时间。永久解锁，仅调试重置或删除存档可清除。"
+ProvidesUpgrade = true
+UpgradeType = 15

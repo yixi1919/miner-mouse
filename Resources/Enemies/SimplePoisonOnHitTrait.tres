@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PoisonOnHitTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Traits/PoisonOnHitTrait.cs" id="1_trait"]
+
+[resource]
+script = ExtResource("1_trait")
+PoisonDamage = 3.0

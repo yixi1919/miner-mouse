@@ -1,0 +1,6 @@
+E:\godot project\矿鼠\矿鼠\MinerMouse.csproj(0,0): error : 无法解析 SDK“Godot.NET.Sdk”。下面的探测消息中正好有一条指示我们无法解析 SDK 的原因。调查并解决该消息以正确指定 SDK。
+  SDK 解析程序“Microsoft.DotNet.MSBuildWorkloadSdkResolver”返回 null。
+  Failed to load NuGet settings. Value cannot be null. (Parameter 'path1')
+项目“MinerMouse.csproj”(Restore 个目标):
+	E:\godot project\矿鼠\矿鼠\MinerMouse.csproj(0,0): error MSB4236: 找不到指定的 SDK“Godot.NET.Sdk/4.7.0”。 [E:\godot project\矿鼠\矿鼠\MinerMouse.csproj]
+已完成生成项目“MinerMouse.csproj”的操作 - 失败。

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://c03j3dtmv6v4f"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropHealthPack"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "血包"
+Description = "拾取恢复最大HP的20%。"
+GroupId = 3
+StartsAvailable = true
+UpgradeType = 51

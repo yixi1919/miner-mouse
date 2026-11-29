@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ctgd1wyqebash"]
+
+[ext_resource type="Texture2D" uid="uid://deu6xv7cwrnag" path="res://Art/Sprite/怪物/小怪/场景1 森林/敌人1_0.png" id="art"]
+[ext_resource type="Script" uid="uid://dq5y7lqkrro50" path="res://Scripts/Enemies/Small/AttackProfiles/RangedAttackProfile.cs" id="attack"]
+[ext_resource type="Script" uid="uid://ws6a52xt5om4" path="res://Scripts/Enemies/Small/AttackProfiles/EnemyAttackProfile.cs" id="attack_base"]
+[ext_resource type="Script" uid="uid://ddjih7bejhy5s" path="res://Scripts/Enemies/Core/EnemyConfig.cs" id="config"]
+[ext_resource type="Script" uid="uid://4wi63mmotrx2" path="res://Scripts/Enemies/Small/Movement/GroundDistanceMovementProfile.cs" id="movement"]
+[ext_resource type="Script" uid="uid://nxvtmxc60v45" path="res://Scripts/Enemies/Small/AttackProfiles/SingleAttackPattern.cs" id="pattern"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestSporeProjectile.tscn" id="projectile"]
+[ext_resource type="Script" uid="uid://byn1faoavgq2r" path="res://Scripts/Enemies/Small/Targeting/PlayerTargetingProfile.cs" id="target"]
+[ext_resource type="PackedScene" uid="uid://drbh1q30icugn" path="res://Scenes/Gameplay/Enemy/Simple/SimpleEnemy.tscn" id="template"]
+
+[sub_resource type="Resource" id="Target"]
+script = ExtResource("target")
+
+[sub_resource type="Resource" id="Movement"]
+script = ExtResource("movement")
+PreferredMinDistance = 180.0
+PreferredMaxDistance = 300.0
+
+[sub_resource type="Resource" id="Pattern"]
+script = ExtResource("pattern")
+
+[sub_resource type="Resource" id="Attack"]
+script = ExtResource("attack")
+ProjectileScene = ExtResource("projectile")
+ProjectileColor = Color(1, 0.33, 0.18, 1)
+MuzzleOffset = Vector2(0, -8)
+Pattern = SubResource("Pattern")
+MinimumDistance = 100.0
+MaximumDistance = 600.0
+ProjectileSpeed = 280.0
+ProjectileDamage = 12.0
+ProjectileLifetime = 3.0
+
+[sub_resource type="Resource" id="Resource_qa2iq"]
+resource_local_to_scene = true
+script = ExtResource("config")
+MaxHealth = 30.0
+MoveSpeed = 65.0
+AttackDamage = 12.0
+DetectionRange = 700.0
+AttackRange = 46.0
+AttackCooldown = 1.8
+
+[sub_resource type="CircleShape2D" id="Body"]
+radius = 19.04
+
+[node name="ForestMushroom" unique_id=1408928958 instance=ExtResource("template")]
+IdleAnimation = 4
+FitCollisionToArtwork = true
+TargetingProfile = SubResource("Target")
+MovementProfile = SubResource("Movement")
+AttackProfiles = Array[ExtResource("attack_base")]([SubResource("Attack")])
+Config = SubResource("Resource_qa2iq")
+
+[node name="VisualRoot" parent="." index="0" unique_id=751142249]
+scale = Vector2(1, 1)
+
+[node name="PlaceholderVisual" parent="VisualRoot" index="0" unique_id=1810620522]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="VisualRoot" index="1" unique_id=1516927767]
+position = Vector2(0, -17.4346)
+scale = Vector2(0.2869198, 0.2869198)
+texture = ExtResource("art")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1610244607]
+shape = SubResource("Body")
+
+[node name="HealthBar" parent="." index="4" unique_id=384013399]
+position = Vector2(-27, -66.8692)
+
+[node name="CoinDropper" parent="." index="5" unique_id=244141125]
+MinimumCount = 1
+MaximumCount = 3
+

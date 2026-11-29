@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" load_steps=3 format=3]
+[ext_resource type="Script" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[ext_resource type="Texture2D" path="res://Art/UI/图标/钱币获取.png" id="existing_icon"]
+
+[resource]
+Icon = ExtResource("existing_icon")
+script = ExtResource("1")
+Id = "BranchB"
+Title = "钱币获取"
+Description = "每次获得钱币时，在计算资源倍率前增加固定数量的钱币。"
+MaxLevel = 5
+LevelCosts = Array[int]([1, 2, 3, 4, 5])
+GroupId = 1
+ProvidesUpgrade = true
+UpgradeType = 28

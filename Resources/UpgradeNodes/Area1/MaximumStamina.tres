@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://ca4y40uuc6x4q"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dhnwvevdlw4ol" path="res://Art/UI/图标/最大体力.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "MaximumStamina"
+Title = "能量上限"
+Icon = ExtResource("2_icon")
+Description = "每升级一次，下一局的初始能量与能量上限增加 3 秒。"
+MaxLevel = 20
+ProvidesUpgrade = true
+UpgradeType = 5

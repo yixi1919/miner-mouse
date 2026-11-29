@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://cpssgqiraiuk8"]
+
+[ext_resource type="Script" uid="uid://dq8sl5g6t6l5u" path="res://Scripts/UI/SettingsPanelController.cs" id="1_controller"]
+[ext_resource type="Texture2D" uid="uid://b4shwmy7cda0" path="res://Art/UI/设置页面/设置页面 背景.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cdum2ue3fi4d5" path="res://Art/UI/设置页面/设置面板 空.png" id="3_frame"]
+[ext_resource type="Texture2D" uid="uid://csw685401f67t" path="res://Art/UI/设置页面/侧栏 未选中.png" id="4_tab"]
+[ext_resource type="Texture2D" uid="uid://bse8axcjp755k" path="res://Art/UI/设置页面/侧栏 选中.png" id="5_tab_selected"]
+[ext_resource type="Texture2D" uid="uid://dib0wjdulwv7r" path="res://Art/UI/设置页面/slider 背景.png" id="6_slider"]
+[ext_resource type="Texture2D" uid="uid://gdfvehbcngh2" path="res://Art/UI/设置页面/slider 柄.png" id="7_grabber"]
+[ext_resource type="Texture2D" uid="uid://ch3v8lkdkvahk" path="res://Art/UI/设置页面/可勾选 不勾.png" id="8_unchecked"]
+[ext_resource type="Texture2D" uid="uid://km55nvnbls0g" path="res://Art/UI/设置页面/可勾选 打勾.png" id="9_checked"]
+[ext_resource type="Texture2D" uid="uid://dhceu0k10oqja" path="res://Art/UI/设置页面/下方 应用并关闭.png" id="10_apply"]
+
+[sub_resource type="Theme" id="SettingsTheme"]
+Button/colors/font_color = Color(0.14, 0.075, 0.035, 1)
+Button/colors/font_hover_color = Color(0.1, 0.05, 0.02, 1)
+Button/font_sizes/font_size = 23
+CheckBox/colors/font_color = Color(0.14, 0.075, 0.035, 1)
+CheckBox/font_sizes/font_size = 23
+Label/colors/font_color = Color(0.16, 0.09, 0.045, 1)
+Label/font_sizes/font_size = 25
+
+[sub_resource type="StyleBoxTexture" id="StyleTabSelected"]
+texture = ExtResource("5_tab_selected")
+texture_margin_left = 18.0
+texture_margin_top = 14.0
+texture_margin_right = 18.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleTab"]
+texture = ExtResource("4_tab")
+texture_margin_left = 18.0
+texture_margin_top = 14.0
+texture_margin_right = 18.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleEmpty"]
+
+[sub_resource type="StyleBoxTexture" id="StyleSlider"]
+texture = ExtResource("6_slider")
+texture_margin_left = 10.0
+texture_margin_top = 7.0
+texture_margin_right = 10.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleSliderFill"]
+bg_color = Color(0.96, 0.67, 0.12, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxTexture" id="StyleApply"]
+content_margin_left = 72.0
+texture = ExtResource("10_apply")
+texture_margin_left = 24.0
+texture_margin_top = 18.0
+texture_margin_right = 24.0
+texture_margin_bottom = 18.0
+
+[node name="SettingsPanel" type="Control" unique_id=363764838]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("SettingsTheme")
+script = ExtResource("1_controller")
+
+[node name="Background" type="TextureRect" parent="." unique_id=439974654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelArt" type="TextureRect" parent="." unique_id=769774914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -665.5
+offset_top = -491.0
+offset_right = 665.5
+offset_bottom = 491.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_frame")
+
+[node name="FrameTitle" type="Label" parent="." unique_id=2118866907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.0
+offset_top = -409.0
+offset_right = 237.0
+offset_bottom = -311.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.15, 0.075, 0.035, 1)
+theme_override_font_sizes/font_size = 54
+text = "设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameTabButton" type="Button" parent="." unique_id=609914815]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.0
+offset_top = -245.0
+offset_right = -320.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleTabSelected")
+theme_override_styles/pressed = SubResource("StyleTabSelected")
+theme_override_styles/hover = SubResource("StyleTabSelected")
+theme_override_styles/focus = SubResource("StyleTabSelected")
+text = "游戏"
+
+[node name="AudioTabButton" type="Button" parent="." unique_id=299676036]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.0
+offset_top = -125.0
+offset_right = -320.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleTab")
+theme_override_styles/pressed = SubResource("StyleTabSelected")
+theme_override_styles/hover = SubResource("StyleTabSelected")
+theme_override_styles/focus = SubResource("StyleTabSelected")
+text = "音频"
+
+[node name="BindingsTabButton" type="Button" parent="." unique_id=1336523027]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.0
+offset_top = -5.0
+offset_right = -320.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleTab")
+theme_override_styles/pressed = SubResource("StyleTabSelected")
+theme_override_styles/hover = SubResource("StyleTabSelected")
+theme_override_styles/focus = SubResource("StyleTabSelected")
+text = "键位"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=983393511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 330.0
+offset_top = 264.0
+offset_right = -100.0
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1182365531]
+custom_minimum_size = Vector2(760, 680)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleEmpty")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=473123516]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1902136518]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content" unique_id=575385274]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.075, 0.035, 1)
+theme_override_font_sizes/font_size = 28
+text = "设置"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content" unique_id=1980631485]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_selected_color = Color(0.12, 0.06, 0.025, 1)
+theme_override_colors/font_unselected_color = Color(0.12, 0.06, 0.025, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/panel = SubResource("StyleEmpty")
+theme_override_styles/tab_unselected = SubResource("StyleTab")
+theme_override_styles/tab_hovered = SubResource("StyleTabSelected")
+theme_override_styles/tab_selected = SubResource("StyleTabSelected")
+current_tab = 0
+tabs_visible = false
+
+[node name="音频" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs" unique_id=106164753]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Grid" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频" unique_id=1383493819]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1481668996]
+layout_mode = 2
+text = "主音量"
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1414444308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("7_grabber")
+theme_override_icons/grabber_highlight = ExtResource("7_grabber")
+theme_override_styles/slider = SubResource("StyleSlider")
+theme_override_styles/grabber_area = SubResource("StyleSliderFill")
+value = 100.0
+
+[node name="MasterValue" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=450118526]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1458399614]
+layout_mode = 2
+text = "音乐音量"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1297227057]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("7_grabber")
+theme_override_icons/grabber_highlight = ExtResource("7_grabber")
+theme_override_styles/slider = SubResource("StyleSlider")
+theme_override_styles/grabber_area = SubResource("StyleSliderFill")
+value = 100.0
+
+[node name="MusicValue" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1344335269]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1294754542]
+layout_mode = 2
+text = "音效音量"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=227497768]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 36)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("7_grabber")
+theme_override_icons/grabber_highlight = ExtResource("7_grabber")
+theme_override_styles/slider = SubResource("StyleSlider")
+theme_override_styles/grabber_area = SubResource("StyleSliderFill")
+value = 100.0
+
+[node name="SfxValue" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/音频/Grid" unique_id=1210763283]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="游戏" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs" unique_id=827560898]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+metadata/_tab_index = 1
+
+[node name="GameTitle" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏" unique_id=1937818046]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "游戏设置"
+
+[node name="GameGrid" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏" unique_id=348462035]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 22
+columns = 3
+
+[node name="FullscreenLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=199992803]
+layout_mode = 2
+text = "显示模式"
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=959444655]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/checked = ExtResource("9_checked")
+theme_override_icons/unchecked = ExtResource("8_unchecked")
+text = "全屏"
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=1857952444]
+layout_mode = 2
+
+[node name="TechTreeViewLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=1837441632]
+layout_mode = 2
+text = "科技树视角"
+
+[node name="TechTreeZoomInvertCheckBox" type="CheckBox" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=159504652]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_icons/checked = ExtResource("9_checked")
+theme_override_icons/unchecked = ExtResource("8_unchecked")
+text = "缩放反转"
+
+[node name="TechTreeViewSpacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/游戏/GameGrid" unique_id=2015314095]
+layout_mode = 2
+
+[node name="键位" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs" unique_id=1904289757]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 2
+
+[node name="CaptureHint" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位" unique_id=1779237569]
+unique_name_in_owner = true
+layout_mode = 2
+text = "点击绑定按钮，然后按下新的键、鼠标按钮或手柄输入。"
+horizontal_alignment = 1
+
+[node name="Header" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位" unique_id=1512566594]
+layout_mode = 2
+columns = 3
+
+[node name="ActionHeader" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位/Header" unique_id=38326615]
+custom_minimum_size = Vector2(130, 32)
+layout_mode = 2
+text = "动作"
+
+[node name="KeyboardMouseHeader" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位/Header" unique_id=1214231671]
+custom_minimum_size = Vector2(190, 32)
+layout_mode = 2
+text = "键盘 / 鼠标"
+horizontal_alignment = 1
+
+[node name="GamepadHeader" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位/Header" unique_id=1975406897]
+custom_minimum_size = Vector2(190, 32)
+layout_mode = 2
+text = "手柄"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位" unique_id=895030292]
+custom_minimum_size = Vector2(0, 430)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BindingRows" type="GridContainer" parent="CenterContainer/PanelContainer/MarginContainer/Content/Tabs/键位/ScrollContainer" unique_id=2135549835]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="ApplyButton" type="Button" parent="." unique_id=220187219]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210.475, 50)
+layout_mode = 0
+offset_left = 1282.0
+offset_top = 818.0
+offset_right = 1492.475
+offset_bottom = 909.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.11, 0.065, 0.03, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleApply")
+theme_override_styles/pressed = SubResource("StyleApply")
+theme_override_styles/hover = SubResource("StyleApply")
+theme_override_styles/focus = SubResource("StyleApply")
+text = "确定"

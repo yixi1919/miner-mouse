@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/GrenadeProjectile.cs" id="1_grenade"]
+[ext_resource type="Resource" path="res://Resources/Weapons/DefaultGrenadeProjectileConfig.tres" id="2_config"]
+[ext_resource type="Script" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="3_depth"]
+
+[node name="GrenadeProjectile" type="Node2D" groups=["grenade_projectile"]]
+script = ExtResource("1_grenade")
+Config = ExtResource("2_config")
+
+[node name="GrenadeVisual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8, 0, 6.928, 4, 4, 6.928, 0, 8, -4, 6.928, -6.928, 4, -8, 0, -6.928, -4, -4, -6.928, 0, -8, 4, -6.928, 6.928, -4)
+color = Color(0.025, 0.025, 0.025, 1)
+
+[node name="Fuse" type="Line2D" parent="GrenadeVisual"]
+points = PackedVector2Array(4, -6, 8, -11)
+width = 2.0
+default_color = Color(1, 0.5, 0.1, 1)
+
+[node name="ExplosionVisual" type="Polygon2D" parent="."]
+z_index = 20
+color = Color(1, 0.32, 0.08, 0.3)
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("3_depth")
+SortOriginYOffset = 8.0

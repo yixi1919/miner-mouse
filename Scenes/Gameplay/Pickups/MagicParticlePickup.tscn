@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Economy/MagicParticlePickup.cs" id="1_pickup"]
+[ext_resource type="Resource" path="res://Resources/Economy/DefaultMagicParticlePickupConfig.tres" id="2_config"]
+[ext_resource type="Script" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="3_depth"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup_range"]
+radius = 140.0
+
+[node name="MagicParticlePickup" type="Area2D" groups=["magic_particle_pickup"]]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("1_pickup")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Outline" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -13, 4, -5, 12, 0, 4, 5, 0, 13, -4, 5, -12, 0, -4, -5)
+color = Color(0.129412, 0.086275, 0.176471, 1)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -10, 3, -3, 9, 0, 3, 3, 0, 10, -3, 3, -9, 0, -3, -3)
+color = Color(0.631373, 0.247059, 0.882353, 1)
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -6, 3, 0, 0, 6, -3, 0)
+color = Color(0.94902, 0.741176, 1, 1)
+
+[node name="Glint" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(-1, -7, 1, -4, -1, -2, -3, -4)
+color = Color(1, 1, 1, 0.95)
+
+[node name="PickupRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange"]
+shape = SubResource("CircleShape2D_pickup_range")
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("3_depth")
+SortOriginPath = NodePath("../SortAnchor")
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(0, 13)

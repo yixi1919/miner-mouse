@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://b5vxbkd2e7tl2"]
+
+[ext_resource type="Script" uid="uid://clu0t44t1f0uv" path="res://Scripts/Player/PlayerController.cs" id="1_controller"]
+[ext_resource type="Resource" uid="uid://buw8ojmkehu34" path="res://Resources/Actors/DefaultPlayerConfig.tres" id="2_config"]
+[ext_resource type="Script" uid="uid://divcsqcnk004d" path="res://Scripts/Weapons/MeleeAttackController.cs" id="3_melee_controller"]
+[ext_resource type="Resource" path="res://Resources/Weapons/DefaultMeleeWeaponConfig.tres" id="4_melee_config"]
+[ext_resource type="Texture2D" uid="uid://ccuvnn1qgrape" path="res://Art/Sprite/鼠鼠/本体/shu1.png" id="5_5j7ho"]
+[ext_resource type="Script" uid="uid://cahw5i2uklif" path="res://Scripts/Weapons/BowController.cs" id="5_bow_controller"]
+[ext_resource type="Texture2D" uid="uid://dtpf51jxsspgt" path="res://Art/Sprite/鼠鼠/刀光/1.png" id="6_a3daa"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Weapons/ArrowProjectile.tscn" id="6_arrow"]
+[ext_resource type="Script" uid="uid://3feyvga4lfei" path="res://Scripts/Weapons/GrenadeController.cs" id="7_grenade_controller"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Weapons/GrenadeProjectile.tscn" id="8_grenade"]
+[ext_resource type="Script" uid="uid://cyp2xsjnhsa7k" path="res://Scripts/Player/PlayerCameraController.cs" id="9_camera"]
+[ext_resource type="Script" uid="uid://qxysvmh4je8u" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="10_depth"]
+[ext_resource type="Script" uid="uid://u86d61bv6ck0" path="res://Scripts/Player/PlayerVisualController.cs" id="11_visual_controller"]
+[ext_resource type="Script" path="res://Scripts/Weapons/PlayerCombatController.cs" id="13_combat"]
+[ext_resource type="Script" path="res://Scripts/Weapons/HeavySkillAttack.cs" id="14_heavy"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerDropEffects.cs" id="15_drop_effects"]
+[ext_resource type="Script" path="res://Scripts/Economy/EquipmentDropController.cs" id="16_drop_timer"]
+[ext_resource type="Texture2D" uid="uid://dyhq0qrubiego" path="res://Art/UI/鼠鼠/阴影.png" id="12_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=965763114 groups=["player"]]
+script = ExtResource("1_controller")
+Config = ExtResource("2_config")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=208560603]
+script = ExtResource("11_visual_controller")
+
+[node name="Shadow" type="Sprite2D" parent="Visuals" unique_id=1939938004]
+z_index = -1
+position = Vector2(0, -2)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("12_shadow")
+
+[node name="MotionRoot" type="Node2D" parent="Visuals" unique_id=990001667]
+
+[node name="BodyFlipPivot" type="Node2D" parent="Visuals/MotionRoot" unique_id=2081485389]
+
+[node name="Body" type="Sprite2D" parent="Visuals/MotionRoot/BodyFlipPivot" unique_id=874691997]
+position = Vector2(13, -48.000004)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_5j7ho")
+
+[node name="SlashOrbit" type="Node2D" parent="Visuals/MotionRoot" unique_id=1796864982]
+z_index = 10
+position = Vector2(0, -35)
+
+[node name="Slash" type="Sprite2D" parent="Visuals/MotionRoot/SlashOrbit" unique_id=1294249421]
+position = Vector2(69, -3.8146973e-06)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_a3daa")
+
+[node name="SlashHitbox" type="Area2D" parent="Visuals/MotionRoot/SlashOrbit/Slash" unique_id=1782351968]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/MotionRoot/SlashOrbit/Slash/SlashHitbox" unique_id=1878978486]
+polygon = PackedVector2Array(-132, -145, -48, -190, 74, -183, 143, -105, 151, 32, 104, 143, 15, 190, -104, 139, -151, 42)
+disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1980570429]
+shape = SubResource("CircleShape2D_player")
+
+[node name="CombatMount" type="Node2D" parent="." unique_id=194530472]
+
+[node name="AttackOrigin" type="Marker2D" parent="CombatMount" unique_id=1617348287]
+position = Vector2(0, -48)
+
+[node name="BombOrigin" type="Marker2D" parent="CombatMount"]
+position = Vector2(0, 0)
+
+[node name="MeleeAttack" type="Node2D" parent="CombatMount" unique_id=1053507900]
+script = ExtResource("3_melee_controller")
+Config = ExtResource("4_melee_config")
+
+[node name="AttackVisual" type="Polygon2D" parent="CombatMount/MeleeAttack" unique_id=610574752]
+z_index = 10
+color = Color(0.9, 0.95, 1, 0.28)
+
+[node name="Bow" type="Node2D" parent="CombatMount" unique_id=1545822436]
+script = ExtResource("5_bow_controller")
+ArrowScene = ExtResource("6_arrow")
+
+[node name="Grenade" type="Node2D" parent="CombatMount" unique_id=1679600939]
+script = ExtResource("7_grenade_controller")
+GrenadeScene = ExtResource("8_grenade")
+
+[node name="CombatController" type="Node2D" parent="."]
+script = ExtResource("13_combat")
+
+[node name="DropEffects" type="Node2D" parent="."]
+script = ExtResource("15_drop_effects")
+
+[node name="EquipmentDrops" type="Node" parent="."]
+script = ExtResource("16_drop_timer")
+
+[node name="HeavySkillAttack" type="Area2D" parent="."]
+position = Vector2(0, -35)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("14_heavy")
+
+[node name="GreatswordRange" type="CollisionPolygon2D" parent="HeavySkillAttack"]
+polygon = PackedVector2Array(0, -90, 160, -140, 220, -60, 220, 60, 160, 140, 0, 90)
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=106161601]
+zoom = Vector2(1.2, 1.2)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+script = ExtResource("9_camera")
+
+[node name="WorldDepthSorter" type="Node" parent="." unique_id=87100687]
+script = ExtResource("10_depth")
+SortOriginPath = NodePath("../SortAnchor")
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(0, 0)

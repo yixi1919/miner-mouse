@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://drbh1q30icugn"]
+
+[ext_resource type="Script" uid="uid://cc1f84tvjorfc" path="res://Scripts/Enemies/Small/SimpleEnemy.cs" id="1_fxw80"]
+[ext_resource type="Resource" path="res://Resources/Enemies/SimpleEnemyConfig.tres" id="2_1qrey"]
+[ext_resource type="Script" uid="uid://cp583n18li364" path="res://Scripts/UI/WorldHealthBarController.cs" id="3_86k8s"]
+[ext_resource type="Texture2D" uid="uid://b7frefcal8eyt" path="res://Art/UI/Hub/血条 背景.png" id="4_ml6nt"]
+[ext_resource type="Texture2D" uid="uid://bao8rwcagcber" path="res://Art/UI/Hub/血条 填充.png" id="5_7dddv"]
+[ext_resource type="Texture2D" uid="uid://clqcjf6h14l8d" path="res://Art/UI/Hub/血条 外边框.png" id="6_pcwh7"]
+[ext_resource type="Script" uid="uid://drrksdvanr873" path="res://Scripts/Economy/CoinDropper.cs" id="7_th48l"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Pickups/CoinPickup.tscn" id="8_unmbn"]
+[ext_resource type="Script" uid="uid://qxysvmh4je8u" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="9_oolrs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
+radius = 36.0
+
+[node name="SimpleEnemy" type="CharacterBody2D" unique_id=155589081 groups=["damageable", "enemy", "simple_enemy"]]
+script = ExtResource("1_fxw80")
+Config = ExtResource("2_1qrey")
+MovementMode = 1
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=751142249]
+scale = Vector2(0.65, 0.65)
+
+[node name="PlaceholderVisual" type="Polygon2D" parent="VisualRoot" unique_id=1810620522]
+color = Color(0.35, 0.75, 1, 1)
+polygon = PackedVector2Array(34, 0, 24, 24, 0, 34, -24, 24, -34, 0, -24, -24, 0, -34, 24, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610244607]
+shape = SubResource("CircleShape2D_body")
+
+[node name="GroundPosition" type="Marker2D" parent="." unique_id=1495730572]
+position = Vector2(0, 18)
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(0, 18)
+
+[node name="MeleeHitbox" type="Area2D" parent="." unique_id=590935576]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox" unique_id=1254644346]
+shape = SubResource("CircleShape2D_contact")
+
+[node name="HealthBar" type="Node2D" parent="." unique_id=384013399]
+z_index = 3500
+z_as_relative = false
+position = Vector2(-27, -56)
+scale = Vector2(0.65, 0.65)
+script = ExtResource("3_86k8s")
+
+[node name="Background" type="Sprite2D" parent="HealthBar" unique_id=203837329]
+texture = ExtResource("4_ml6nt")
+centered = false
+
+[node name="Fill" type="Sprite2D" parent="HealthBar" unique_id=1994380546]
+z_index = 1
+texture = ExtResource("5_7dddv")
+centered = false
+
+[node name="Frame" type="Sprite2D" parent="HealthBar" unique_id=693098320]
+z_index = 2
+texture = ExtResource("6_pcwh7")
+centered = false
+
+[node name="CoinDropper" type="Node" parent="." unique_id=244141125]
+script = ExtResource("7_th48l")
+CoinPickupScene = ExtResource("8_unmbn")
+MinimumCount = 2
+MaximumCount = 4
+
+[node name="WorldDepthSorter" type="Node" parent="." unique_id=1980311574]
+script = ExtResource("9_oolrs")
+SortOriginPath = NodePath("../SortAnchor")

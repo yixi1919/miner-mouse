@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Simple/SimpleEnemy.tscn" id="template"]
+[ext_resource type="Texture2D" path="res://Art/Sprite/怪物/小怪/场景1 森林/敌人1_4.png" id="art"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Core/EnemyConfig.cs" id="config"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Targeting/PlayerTargetingProfile.cs" id="target"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Movement/GroundDistanceMovementProfile.cs" id="movement"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/AttackProfiles/ContactAttackProfile.cs" id="attack"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/AttackProfiles/EnemyAttackProfile.cs" id="attack_base"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Traits/PoisonOnHitTrait.cs" id="trait"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Traits/EnemyTrait.cs" id="trait_base"]
+
+[sub_resource type="Resource" id="Config"]
+resource_local_to_scene = true
+script = ExtResource("config")
+MaxHealth = 28.0
+MoveSpeed = 110.0
+AttackDamage = 10.0
+DetectionRange = 700.0
+AttackRange = 46.0
+AttackCooldown = 1.4
+
+[sub_resource type="Resource" id="Target"]
+script = ExtResource("target")
+
+[sub_resource type="Resource" id="Movement"]
+script = ExtResource("movement")
+PreferredMinDistance = 0.0
+PreferredMaxDistance = 28.0
+
+[sub_resource type="Resource" id="Attack"]
+script = ExtResource("attack")
+DamageMultiplier = 1.0
+
+[sub_resource type="Resource" id="Trait"]
+script = ExtResource("trait")
+PoisonDamage = 3.0
+
+[sub_resource type="CircleShape2D" id="Body"]
+radius = 16.8
+
+[node name="ForestVenomSpider" instance=ExtResource("template")]
+IdleAnimation = 1
+FitCollisionToArtwork = true
+Config = SubResource("Config")
+TargetingProfile = SubResource("Target")
+MovementProfile = SubResource("Movement")
+AttackProfiles = Array[ExtResource("attack_base")]([SubResource("Attack")])
+Traits = Array[ExtResource("trait_base")]([SubResource("Trait")])
+
+[node name="VisualRoot" parent="." index="0"]
+scale = Vector2(1, 1)
+
+[node name="PlaceholderVisual" parent="VisualRoot" index="0"]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -5.13253)
+texture = ExtResource("art")
+scale = Vector2(0.3614458, 0.3614458)
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("Body")
+
+[node name="HealthBar" parent="." index="4"]
+position = Vector2(-27, -42.26506)
+
+[node name="CoinDropper" parent="." index="5"]
+MinimumCount = 1
+MaximumCount = 3
+

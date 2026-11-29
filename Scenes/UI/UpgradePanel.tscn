@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/UpgradePanelController.cs" id="1_panel"]
+[ext_resource type="Texture2D" path="res://Art/UI/选关界面/面板 当前属性.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://Art/UI/科技树/按钮1.png" id="3_return_button"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_return"]
+texture = ExtResource("3_return_button")
+
+[node name="UpgradePanel" type="Control"]
+z_index = 200
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.045, 0.02, 0.38)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelArt" type="TextureRect" parent="CenterContainer"]
+custom_minimum_size = Vector2(835.5, 1002)
+layout_mode = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CenterContainer/PanelArt"]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 22.0
+offset_right = 630.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.14, 0.08, 0.04, 1)
+theme_override_font_sizes/font_size = 40
+text = "当前属性"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PortraitName" type="Label" parent="CenterContainer/PanelArt"]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 326.0
+offset_right = 390.0
+offset_bottom = 380.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.11, 0.055, 0.025, 1)
+theme_override_font_sizes/font_size = 30
+text = "矿鼠"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftRows" type="VBoxContainer" parent="CenterContainer/PanelArt"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 67.0
+offset_top = 398.0
+offset_right = 395.0
+offset_bottom = 885.0
+theme_override_constants/separation = 2
+
+[node name="RightRows" type="VBoxContainer" parent="CenterContainer/PanelArt"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 415.0
+offset_top = 132.0
+offset_right = 765.0
+offset_bottom = 620.0
+theme_override_constants/separation = 6
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelArt"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 555.0
+offset_top = 846.0
+offset_right = 755.0
+offset_bottom = 904.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.08, 0.04, 0.02, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.04, 0.02, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_return")
+theme_override_styles/hover = SubResource("StyleBoxTexture_return")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_return")
+text = "返回"

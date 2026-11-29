@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SharedGridConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/Grid/SharedGridConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+CellSize = 70
+WorldSize = Vector2(3000, 2000)
+WorldOrigin = Vector2(0, 0)
+DefaultTraversalCost = 1
+AllowDiagonalFlow = true

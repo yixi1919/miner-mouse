@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://bysrldy5tr0wj"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropEnergyPotion"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "能量药剂"
+Description = "拾取恢复10点能量。"
+StartsAvailable = true
+UpgradeType = 59

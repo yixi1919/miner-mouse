@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://ccxljt0abn8sf"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://bjvmr22842d53" path="res://Art/UI/图标/手雷恢复.png" id="1_xhg62"]
+
+[resource]
+script = ExtResource("1")
+Id = "BombThrowUnlock"
+Title = "扔出炸弹"
+Icon = ExtResource("1_xhg62")
+Description = "炸弹直线飞行，撞击提前引爆，最长飞行2秒。"

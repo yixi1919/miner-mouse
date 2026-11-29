@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArrowProjectileConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/ArrowProjectileConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+Speed = 1000.0
+Damage = 40.0
+Lifetime = 2.0
+ArrowPierceCount = 3

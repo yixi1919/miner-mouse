@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://b00uxm54o6jf1"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://csqmuu2mbccmi" path="res://Art/UI/图标2/无敌冲刺.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+Id = "InvincibleDashUnlock"
+Title = "无敌冲刺"
+Icon = ExtResource("2")
+Description = "左键永久解锁道具；右键装备后每10秒掉落。拾取后10秒内，已解锁并装备的冲刺可免伤。"
+GroupId = 6
+ProvidesUpgrade = true
+UpgradeType = 60

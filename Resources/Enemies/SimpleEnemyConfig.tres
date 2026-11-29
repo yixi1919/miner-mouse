@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Core/EnemyConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+MaxHealth = 75.0
+MoveSpeed = 90.0
+AttackDamage = 10.0
+DetectionRange = 5000.0
+AttackRange = 40.0
+AttackCooldown = 0.8

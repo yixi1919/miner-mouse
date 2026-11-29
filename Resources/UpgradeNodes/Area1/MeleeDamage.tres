@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://bkuddm21kkxbo"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://gqpw24myd1xq" path="res://Art/UI/图标/近战伤害.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "MeleeDamage"
+Title = "近战伤害"
+Icon = ExtResource("2_icon")
+Description = "提高鼠鼠近战攻击造成的伤害。"
+MaxLevel = 36
+ProvidesUpgrade = true

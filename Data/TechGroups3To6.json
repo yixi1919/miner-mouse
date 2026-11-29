@@ -1,0 +1,1111 @@
+{
+  "source": "新建 XLSX 工作表.xlsx / Sheet1 / I2:L34",
+  "table": {
+    "MeleeDamage": {
+      "label": "近战伤害",
+      "total": 36,
+      "range": "10 → 210",
+      "caps": [
+        6,
+        5,
+        6,
+        8,
+        6,
+        5
+      ],
+      "sourceRow": 2,
+      "initial": 10.0,
+      "maximum": 210.0,
+      "previousGain": 32.0,
+      "newValuePerLevel": 6.72
+    },
+    "MaximumHealth": {
+      "label": "最大生命",
+      "total": 33,
+      "range": "100 → 1000",
+      "caps": [
+        5,
+        6,
+        7,
+        5,
+        5,
+        5
+      ],
+      "sourceRow": 3,
+      "initial": 100.0,
+      "maximum": 1000.0,
+      "previousGain": 220.0,
+      "newValuePerLevel": 30.90909090909091
+    },
+    "HealthRegeneration": {
+      "label": "回血速率",
+      "total": 20,
+      "range": "0 → 10/秒",
+      "caps": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "sourceRow": 4,
+      "initial": 0.0,
+      "maximum": 10.0,
+      "previousGain": 3.0,
+      "newValuePerLevel": 0.5
+    },
+    "MaximumStamina": {
+      "label": "最大能量",
+      "total": 30,
+      "range": "30 → 120",
+      "caps": [
+        10,
+        10,
+        10,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 5,
+      "initial": 30.0,
+      "maximum": 120.0,
+      "previousGain": 60.0,
+      "newValuePerLevel": 3.0
+    },
+    "DamageReduction": {
+      "label": "伤害减免",
+      "total": 25,
+      "range": "0% → 25%",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        null
+      ],
+      "sourceRow": 6,
+      "initial": 0.0,
+      "maximum": 0.25,
+      "previousGain": 0.1,
+      "newValuePerLevel": 0.01
+    },
+    "MeleeCriticalChance": {
+      "label": "近战暴击率",
+      "total": 20,
+      "range": "5% → 25%",
+      "caps": [
+        3,
+        5,
+        7,
+        3,
+        2,
+        null
+      ],
+      "sourceRow": 7,
+      "initial": 0.05,
+      "maximum": 0.25,
+      "previousGain": 0.08,
+      "newValuePerLevel": 0.01
+    },
+    "CriticalDamage": {
+      "label": "暴击伤害",
+      "total": 25,
+      "range": "150% → 250%",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        null
+      ],
+      "sourceRow": 8,
+      "initial": 1.5,
+      "maximum": 2.5,
+      "previousGain": 0.4,
+      "newValuePerLevel": 0.04
+    },
+    "ResourceMultiplier": {
+      "label": "资源倍率",
+      "total": 20,
+      "range": "1倍 → 2倍",
+      "caps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        null
+      ],
+      "sourceRow": 11,
+      "initial": 1.0,
+      "maximum": 2.0,
+      "previousGain": 0.4,
+      "newValuePerLevel": 0.049999999999999996
+    },
+    "ResourcePickupRange": {
+      "label": "吸取范围",
+      "total": 10,
+      "range": "0 → 额外300",
+      "caps": [
+        5,
+        5,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 12
+    },
+    "RareOreSpawnChance": {
+      "label": "稀有矿概率",
+      "total": 16,
+      "range": "2% → 10%",
+      "caps": [
+        4,
+        4,
+        4,
+        4,
+        null,
+        null
+      ],
+      "sourceRow": 13,
+      "initial": 0.02,
+      "maximum": 0.1,
+      "previousGain": 0.04,
+      "newValuePerLevel": 0.005
+    },
+    "OreRefreshRate": {
+      "label": "矿石刷新",
+      "total": 10,
+      "range": "1倍 → 1.5倍",
+      "caps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        null
+      ],
+      "sourceRow": 14,
+      "initial": 1.0,
+      "maximum": 1.5,
+      "previousGain": 0.2,
+      "newValuePerLevel": 0.049999999999999996
+    },
+    "SmallMonsterRefreshRate": {
+      "label": "小怪刷新",
+      "total": 10,
+      "range": "1倍 → 1.5倍",
+      "caps": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        null
+      ],
+      "sourceRow": 15,
+      "initial": 1.0,
+      "maximum": 1.5,
+      "previousGain": 0.2,
+      "newValuePerLevel": 0.049999999999999996
+    },
+    "AutoAttackUnlock": {
+      "label": "自动攻击",
+      "total": 1,
+      "range": "未解锁 → 解锁",
+      "caps": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 17
+    },
+    "DashUnlock": {
+      "label": "冲刺",
+      "total": 1,
+      "range": "未解锁 → 解锁",
+      "caps": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 18
+    },
+    "DashCooldownReduction": {
+      "label": "冲刺冷却",
+      "total": 20,
+      "range": "2 → 0.8秒冷却",
+      "caps": [
+        6,
+        8,
+        6,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 19,
+      "initial": 2.0,
+      "maximum": 0.8,
+      "previousGain": -0.84,
+      "newValuePerLevel": -0.06
+    },
+    "MoveSpeed": {
+      "label": "移动速度",
+      "total": 8,
+      "range": "260 → 420",
+      "caps": [
+        4,
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 20
+    },
+    "MeleeAttackSpeed": {
+      "label": "近战攻速",
+      "total": 10,
+      "range": "1.4 → 2.4次/秒",
+      "caps": [
+        5,
+        5,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 21
+    },
+    "KnockbackForce": {
+      "label": "击退力",
+      "total": 15,
+      "range": "0 → 300",
+      "caps": [
+        5,
+        5,
+        5,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 22,
+      "initial": 0.0,
+      "maximum": 300.0,
+      "previousGain": 200.0,
+      "newValuePerLevel": 20.0
+    },
+    "ArmorPenetration": {
+      "label": "护甲穿透",
+      "total": 20,
+      "range": "0% → 20%",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        null,
+        null
+      ],
+      "sourceRow": 23,
+      "initial": 0.0,
+      "maximum": 0.2,
+      "previousGain": 0.1,
+      "newValuePerLevel": 0.01
+    },
+    "ArrowCapacity": {
+      "label": "弓箭上限",
+      "total": 20,
+      "range": "0 → 40",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        null,
+        null
+      ],
+      "sourceRow": 25,
+      "initial": 0.0,
+      "maximum": 40.0,
+      "previousGain": 20.0,
+      "newValuePerLevel": 2.0
+    },
+    "ArrowDamage": {
+      "label": "弓箭伤害",
+      "total": 30,
+      "range": "40 → 250",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sourceRow": 26,
+      "initial": 40.0,
+      "maximum": 250.0,
+      "previousGain": 70.0,
+      "newValuePerLevel": 7.0
+    },
+    "ArrowFlightSpeed": {
+      "label": "弓箭速度",
+      "total": 10,
+      "range": "1000 → 2000",
+      "caps": [
+        5,
+        5,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 27
+    },
+    "ArrowPierce": {
+      "label": "弓箭穿透",
+      "total": 5,
+      "range": "3 → 8",
+      "caps": [
+        null,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sourceRow": 28,
+      "initial": 3.0,
+      "maximum": 8.0,
+      "previousGain": 1.0,
+      "newValuePerLevel": 1.0
+    },
+    "ArrowReplenishmentSpeed": {
+      "label": "弓箭恢复",
+      "total": 9,
+      "range": "12 → 52/分",
+      "caps": [
+        1,
+        2,
+        3,
+        3,
+        null,
+        null
+      ],
+      "sourceRow": 29,
+      "initial": 0.2,
+      "maximum": 0.8666666666666667,
+      "previousGain": 0.222222225,
+      "newValuePerLevel": 0.07407407361111112
+    },
+    "GrenadeCapacity": {
+      "label": "手雷上限",
+      "total": 8,
+      "range": "0 → 8",
+      "caps": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        null
+      ],
+      "sourceRow": 31,
+      "initial": 0.0,
+      "maximum": 8.0,
+      "previousGain": 2.0,
+      "newValuePerLevel": 1.0
+    },
+    "GrenadeDamage": {
+      "label": "手雷伤害",
+      "total": 30,
+      "range": "100 → 400",
+      "caps": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sourceRow": 32,
+      "initial": 100.0,
+      "maximum": 400.0,
+      "previousGain": 100.0,
+      "newValuePerLevel": 10.0
+    },
+    "GrenadeRange": {
+      "label": "手雷范围",
+      "total": 15,
+      "range": "10 → 25",
+      "caps": [
+        8,
+        7,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 33
+    },
+    "GrenadeReplenishmentSpeed": {
+      "label": "手雷恢复",
+      "total": 6,
+      "range": "3 → 21/分",
+      "caps": [
+        2,
+        2,
+        2,
+        null,
+        null,
+        null
+      ],
+      "sourceRow": 34,
+      "initial": 0.05,
+      "maximum": 0.35,
+      "previousGain": 0.2,
+      "newValuePerLevel": 0.04999999999999999
+    }
+  },
+  "groups": {
+    "3": {
+      "shape": "晶簇",
+      "entry": "MaximumStamina",
+      "exit": "ArrowPierce",
+      "nodes": [
+        {
+          "name": "MeleeDamage",
+          "id": "Group3_MeleeDamage",
+          "maxLevel": 6,
+          "valuePerLevel": 6.72,
+          "x": 4800,
+          "y": -1608,
+          "parent": "Group3/HealthRegeneration"
+        },
+        {
+          "name": "MaximumHealth",
+          "id": "Group3_MaximumHealth",
+          "maxLevel": 7,
+          "valuePerLevel": 30.90909090909091,
+          "x": 4470,
+          "y": -1278,
+          "parent": "Group3/CriticalDamage"
+        },
+        {
+          "name": "HealthRegeneration",
+          "id": "Group3_HealthRegeneration",
+          "maxLevel": 4,
+          "valuePerLevel": 0.5,
+          "x": 4800,
+          "y": -1278,
+          "parent": "Group3/MaximumHealth"
+        },
+        {
+          "name": "MaximumStamina",
+          "id": "Group3_MaximumStamina",
+          "maxLevel": 10,
+          "valuePerLevel": 3.0,
+          "x": 3810,
+          "y": -618,
+          "parent": "Item/InvincibleDashUnlock"
+        },
+        {
+          "name": "DamageReduction",
+          "id": "Group3_DamageReduction",
+          "maxLevel": 5,
+          "valuePerLevel": 0.01,
+          "x": 5130,
+          "y": -1278,
+          "parent": "Group3/HealthRegeneration"
+        },
+        {
+          "name": "MeleeCriticalChance",
+          "id": "Group3_MeleeCriticalChance",
+          "maxLevel": 7,
+          "valuePerLevel": 0.01,
+          "x": 4140,
+          "y": -948,
+          "parent": "Group3/OreRefreshRate"
+        },
+        {
+          "name": "CriticalDamage",
+          "id": "Group3_CriticalDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 0.04,
+          "x": 4470,
+          "y": -948,
+          "parent": "Group3/MeleeCriticalChance"
+        },
+        {
+          "name": "ResourceMultiplier",
+          "id": "Group3_ResourceMultiplier",
+          "maxLevel": 4,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 5130,
+          "y": -948,
+          "parent": "Group3/DamageReduction"
+        },
+        {
+          "name": "RareOreSpawnChance",
+          "id": "Group3_RareOreSpawnChance",
+          "maxLevel": 4,
+          "valuePerLevel": 0.005,
+          "x": 5460,
+          "y": -948,
+          "parent": "Group3/ResourceMultiplier"
+        },
+        {
+          "name": "OreRefreshRate",
+          "id": "Group3_OreRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 4140,
+          "y": -618,
+          "parent": "Group3/MaximumStamina"
+        },
+        {
+          "name": "SmallMonsterRefreshRate",
+          "id": "Group3_SmallMonsterRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 5460,
+          "y": -618,
+          "parent": "Group3/ArrowCapacity"
+        },
+        {
+          "name": "DashCooldownReduction",
+          "id": "Group3_DashCooldownReduction",
+          "maxLevel": 6,
+          "valuePerLevel": -0.06,
+          "x": 4140,
+          "y": -288,
+          "parent": "Group3/OreRefreshRate"
+        },
+        {
+          "name": "KnockbackForce",
+          "id": "Group3_KnockbackForce",
+          "maxLevel": 5,
+          "valuePerLevel": 20.0,
+          "x": 4470,
+          "y": -288,
+          "parent": "Group3/DashCooldownReduction"
+        },
+        {
+          "name": "ArmorPenetration",
+          "id": "Group3_ArmorPenetration",
+          "maxLevel": 5,
+          "valuePerLevel": 0.01,
+          "x": 5130,
+          "y": -288,
+          "parent": "Group3/GrenadeCapacity"
+        },
+        {
+          "name": "ArrowCapacity",
+          "id": "Group3_ArrowCapacity",
+          "maxLevel": 5,
+          "valuePerLevel": 2.0,
+          "x": 5460,
+          "y": -288,
+          "parent": "Group3/ArmorPenetration"
+        },
+        {
+          "name": "ArrowDamage",
+          "id": "Group3_ArrowDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 7.0,
+          "x": 4470,
+          "y": 42,
+          "parent": "Group3/KnockbackForce"
+        },
+        {
+          "name": "ArrowPierce",
+          "id": "Group3_ArrowPierce",
+          "maxLevel": 1,
+          "valuePerLevel": 1.0,
+          "x": 5790,
+          "y": -618,
+          "parent": "Group3/SmallMonsterRefreshRate"
+        },
+        {
+          "name": "ArrowReplenishmentSpeed",
+          "id": "Group3_ArrowReplenishmentSpeed",
+          "maxLevel": 3,
+          "valuePerLevel": 0.07407407361111112,
+          "x": 4800,
+          "y": 42,
+          "parent": "Group3/ArrowDamage"
+        },
+        {
+          "name": "GrenadeCapacity",
+          "id": "Group3_GrenadeCapacity",
+          "maxLevel": 2,
+          "valuePerLevel": 1.0,
+          "x": 5130,
+          "y": 42,
+          "parent": "Group3/ArrowReplenishmentSpeed"
+        },
+        {
+          "name": "GrenadeDamage",
+          "id": "Group3_GrenadeDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 10.0,
+          "x": 4800,
+          "y": 372,
+          "parent": "Group3/ArrowReplenishmentSpeed"
+        },
+        {
+          "name": "GrenadeReplenishmentSpeed",
+          "id": "Group3_GrenadeReplenishmentSpeed",
+          "maxLevel": 2,
+          "valuePerLevel": 0.04999999999999999,
+          "x": 4800,
+          "y": -618,
+          "parent": "Group3/ArmorPenetration"
+        }
+      ]
+    },
+    "4": {
+      "shape": "蝶翼",
+      "entry": "MeleeDamage",
+      "exit": "ArmorPenetration",
+      "nodes": [
+        {
+          "name": "MeleeDamage",
+          "id": "Group4_MeleeDamage",
+          "maxLevel": 8,
+          "valuePerLevel": 6.72,
+          "x": 6210,
+          "y": -618,
+          "parent": "Group3/ArrowPierce"
+        },
+        {
+          "name": "MaximumHealth",
+          "id": "Group4_MaximumHealth",
+          "maxLevel": 5,
+          "valuePerLevel": 30.90909090909091,
+          "x": 6540,
+          "y": -948,
+          "parent": "Group4/MeleeDamage"
+        },
+        {
+          "name": "HealthRegeneration",
+          "id": "Group4_HealthRegeneration",
+          "maxLevel": 4,
+          "valuePerLevel": 0.5,
+          "x": 6870,
+          "y": -1278,
+          "parent": "Group4/DamageReduction"
+        },
+        {
+          "name": "DamageReduction",
+          "id": "Group4_DamageReduction",
+          "maxLevel": 5,
+          "valuePerLevel": 0.01,
+          "x": 6870,
+          "y": -948,
+          "parent": "Group4/MaximumHealth"
+        },
+        {
+          "name": "MeleeCriticalChance",
+          "id": "Group4_MeleeCriticalChance",
+          "maxLevel": 3,
+          "valuePerLevel": 0.01,
+          "x": 6540,
+          "y": -288,
+          "parent": "Group4/ResourceMultiplier"
+        },
+        {
+          "name": "CriticalDamage",
+          "id": "Group4_CriticalDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 0.04,
+          "x": 6870,
+          "y": 42,
+          "parent": "Group4/ResourceMultiplier"
+        },
+        {
+          "name": "ResourceMultiplier",
+          "id": "Group4_ResourceMultiplier",
+          "maxLevel": 4,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 6870,
+          "y": -288,
+          "parent": "Group4/GrenadeDamage"
+        },
+        {
+          "name": "RareOreSpawnChance",
+          "id": "Group4_RareOreSpawnChance",
+          "maxLevel": 4,
+          "valuePerLevel": 0.005,
+          "x": 7860,
+          "y": -948,
+          "parent": "Group4/SmallMonsterRefreshRate"
+        },
+        {
+          "name": "OreRefreshRate",
+          "id": "Group4_OreRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 7530,
+          "y": -1278,
+          "parent": "Group4/SmallMonsterRefreshRate"
+        },
+        {
+          "name": "SmallMonsterRefreshRate",
+          "id": "Group4_SmallMonsterRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 7530,
+          "y": -948,
+          "parent": "Group4/ArrowReplenishmentSpeed"
+        },
+        {
+          "name": "ArmorPenetration",
+          "id": "Group4_ArmorPenetration",
+          "maxLevel": 5,
+          "valuePerLevel": 0.01,
+          "x": 8190,
+          "y": -618,
+          "parent": "Group4/ArrowCapacity"
+        },
+        {
+          "name": "ArrowCapacity",
+          "id": "Group4_ArrowCapacity",
+          "maxLevel": 5,
+          "valuePerLevel": 2.0,
+          "x": 7860,
+          "y": -288,
+          "parent": "Group4/ArrowPierce"
+        },
+        {
+          "name": "ArrowDamage",
+          "id": "Group4_ArrowDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 7.0,
+          "x": 7530,
+          "y": 42,
+          "parent": "Group4/ArrowPierce"
+        },
+        {
+          "name": "ArrowPierce",
+          "id": "Group4_ArrowPierce",
+          "maxLevel": 1,
+          "valuePerLevel": 1.0,
+          "x": 7530,
+          "y": -288,
+          "parent": "Group4/GrenadeDamage"
+        },
+        {
+          "name": "ArrowReplenishmentSpeed",
+          "id": "Group4_ArrowReplenishmentSpeed",
+          "maxLevel": 3,
+          "valuePerLevel": 0.07407407361111112,
+          "x": 7200,
+          "y": -948,
+          "parent": "Group4/DamageReduction"
+        },
+        {
+          "name": "GrenadeCapacity",
+          "id": "Group4_GrenadeCapacity",
+          "maxLevel": 2,
+          "valuePerLevel": 1.0,
+          "x": 7200,
+          "y": -618,
+          "parent": "Group4/ArrowReplenishmentSpeed"
+        },
+        {
+          "name": "GrenadeDamage",
+          "id": "Group4_GrenadeDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 10.0,
+          "x": 7200,
+          "y": -288,
+          "parent": "Group4/GrenadeCapacity"
+        }
+      ]
+    },
+    "5": {
+      "shape": "回旋",
+      "entry": "ResourceMultiplier",
+      "exit": "GrenadeDamage",
+      "nodes": [
+        {
+          "name": "MeleeDamage",
+          "id": "Group5_MeleeDamage",
+          "maxLevel": 6,
+          "valuePerLevel": 6.72,
+          "x": 8930,
+          "y": -1100,
+          "parent": "Group5/ResourceMultiplier"
+        },
+        {
+          "name": "MaximumHealth",
+          "id": "Group5_MaximumHealth",
+          "maxLevel": 5,
+          "valuePerLevel": 30.90909090909091,
+          "x": 9260,
+          "y": -1100,
+          "parent": "Group5/MeleeDamage"
+        },
+        {
+          "name": "HealthRegeneration",
+          "id": "Group5_HealthRegeneration",
+          "maxLevel": 3,
+          "valuePerLevel": 0.5,
+          "x": 9590,
+          "y": -1100,
+          "parent": "Group5/MaximumHealth"
+        },
+        {
+          "name": "DamageReduction",
+          "id": "Group5_DamageReduction",
+          "maxLevel": 5,
+          "valuePerLevel": 0.01,
+          "x": 9590,
+          "y": -770,
+          "parent": "Group5/HealthRegeneration"
+        },
+        {
+          "name": "MeleeCriticalChance",
+          "id": "Group5_MeleeCriticalChance",
+          "maxLevel": 2,
+          "valuePerLevel": 0.01,
+          "x": 9590,
+          "y": -440,
+          "parent": "Group5/DamageReduction"
+        },
+        {
+          "name": "CriticalDamage",
+          "id": "Group5_CriticalDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 0.04,
+          "x": 9260,
+          "y": -110,
+          "parent": "Group5/GrenadeDamage"
+        },
+        {
+          "name": "ResourceMultiplier",
+          "id": "Group5_ResourceMultiplier",
+          "maxLevel": 4,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 8600,
+          "y": -1100,
+          "parent": "Group4/ArmorPenetration"
+        },
+        {
+          "name": "OreRefreshRate",
+          "id": "Group5_OreRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 8930,
+          "y": -110,
+          "parent": "Group5/CriticalDamage"
+        },
+        {
+          "name": "SmallMonsterRefreshRate",
+          "id": "Group5_SmallMonsterRefreshRate",
+          "maxLevel": 2,
+          "valuePerLevel": 0.049999999999999996,
+          "x": 8600,
+          "y": -110,
+          "parent": "Group5/OreRefreshRate"
+        },
+        {
+          "name": "ArrowDamage",
+          "id": "Group5_ArrowDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 7.0,
+          "x": 8600,
+          "y": -440,
+          "parent": "Group5/SmallMonsterRefreshRate"
+        },
+        {
+          "name": "ArrowPierce",
+          "id": "Group5_ArrowPierce",
+          "maxLevel": 1,
+          "valuePerLevel": 1.0,
+          "x": 8600,
+          "y": -770,
+          "parent": "Group5/ArrowDamage"
+        },
+        {
+          "name": "GrenadeCapacity",
+          "id": "Group5_GrenadeCapacity",
+          "maxLevel": 2,
+          "valuePerLevel": 1.0,
+          "x": 8930,
+          "y": -770,
+          "parent": "Group5/ArrowPierce"
+        },
+        {
+          "name": "GrenadeDamage",
+          "id": "Group5_GrenadeDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 10.0,
+          "x": 9590,
+          "y": -110,
+          "parent": "Group5/MeleeCriticalChance"
+        }
+      ]
+    },
+    "6": {
+      "shape": "皇冠",
+      "entry": "MeleeDamage",
+      "exit": "GrenadeDamage",
+      "nodes": [
+        {
+          "name": "MeleeDamage",
+          "id": "Group6_MeleeDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 6.72,
+          "x": 10140,
+          "y": -770,
+          "parent": "Group5/GrenadeDamage"
+        },
+        {
+          "name": "MaximumHealth",
+          "id": "Group6_MaximumHealth",
+          "maxLevel": 5,
+          "valuePerLevel": 30.90909090909091,
+          "x": 10470,
+          "y": -440,
+          "parent": "Group6/MeleeDamage"
+        },
+        {
+          "name": "HealthRegeneration",
+          "id": "Group6_HealthRegeneration",
+          "maxLevel": 3,
+          "valuePerLevel": 0.5,
+          "x": 10800,
+          "y": -110,
+          "parent": "Group6/MaximumHealth"
+        },
+        {
+          "name": "ArrowDamage",
+          "id": "Group6_ArrowDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 7.0,
+          "x": 11130,
+          "y": -440,
+          "parent": "Group6/HealthRegeneration"
+        },
+        {
+          "name": "ArrowPierce",
+          "id": "Group6_ArrowPierce",
+          "maxLevel": 1,
+          "valuePerLevel": 1.0,
+          "x": 10800,
+          "y": -770,
+          "parent": "Group6/HealthRegeneration"
+        },
+        {
+          "name": "GrenadeDamage",
+          "id": "Group6_GrenadeDamage",
+          "maxLevel": 5,
+          "valuePerLevel": 10.0,
+          "x": 11460,
+          "y": -770,
+          "parent": "Group6/ArrowDamage"
+        }
+      ]
+    }
+  },
+  "preservedNodes": {
+    "RootNode@TreeViewport/Canvas/TechNodes": "41ba49e6610c5aefc400c4ccf4e8a0391d4ef9b76852b3a3f59d15863891577e",
+    "SkillLightning@TreeViewport/Canvas/TechNodes/Skill": "4cbd75c10af1edce23415a1c8a00c90b1a46bf44e691873caf717e52e8dc9dc3",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillLightning": "8d2abce939d1ed79c699338473339df09462ff0a44ffe63fe093876b4a492329",
+    "SkillPoison@TreeViewport/Canvas/TechNodes/Skill": "8c0589554be4569c24b37155bf292860d6e3655458ce9dd0aa6856fb7489dbd3",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillPoison": "0e0f0b7ae3475c464926e717f81f047459e386f84e9e9bcb142dcd868c0be15a",
+    "SkillSniper@TreeViewport/Canvas/TechNodes/Skill": "40f3fbbd3f7e2e399ccbcd926110152b58fcb73a17e10ec401385d759e46cfbd",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillSniper": "cc10a2f4fb50cb1110f933100d305515fb4e5446633d3d250247475701873f13",
+    "SkillGreatsword@TreeViewport/Canvas/TechNodes/Skill": "6735a14e32fb9d95c9fe6a432684dd1253d041c9ac0b92e5cca5011461554adc",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillGreatsword": "8940722381c4c35e036d1723dedefb35ad3b25adcbc83698c75b849e693bc17c",
+    "SkillHammer@TreeViewport/Canvas/TechNodes/Skill": "3dbefa60bed771b7149bfa3b38124b13c6ba76af545528658214ca4d250a98a8",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillHammer": "3ea0a8e32779eae81dd0520158950d7b71f34011d9065450c3db0a4032a22f74",
+    "SkillTower@TreeViewport/Canvas/TechNodes/Skill": "f23d8ac43cfa7e1a2c26fb65ee1a1d82290614abdb9466976973caebb77119ab",
+    "Icon@TreeViewport/Canvas/TechNodes/Skill/SkillTower": "fdc50c2f1700865edf3effc2134fdbf284790098dabb1582859187cd603d79b2",
+    "DropMixedPickup@TreeViewport/Canvas/TechNodes/Item": "29e4d0bce5308dc382f03e6c978f9656003cd18f1301bd79fb4e2d26a87a2965",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropMixedPickup": "93dde46fde3081d091f1996a13dcdbbdfad548eb404e4d4927649ac605ed16d5",
+    "DropEnergyPotion@TreeViewport/Canvas/TechNodes/Item": "aa0df4ed5b37c97af412cb9cb621a471535010498e3048b55a854cb95697e729",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropEnergyPotion": "3e5e5694bf2d37f0ecf76672aae84fcaf8d1fc8c3d35e64b506ea2e0a55da06e",
+    "DropSpinningFire@TreeViewport/Canvas/TechNodes/Item": "a249633277ba665f5e1db1827387e3087fe839073417dbdf9d60e64317802ddf",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropSpinningFire": "10c7a757b16d418bfc37897250bc3fd34a42f4827697e1f633ba38f9544d6167",
+    "DropHealthPack@TreeViewport/Canvas/TechNodes/Item": "e57c7cca24b5b57b1fb7fc4b231ce082cd619121c160d3e7a7331bf5b69974dc",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropHealthPack": "c11f75b47456617fad23ff30f429b6c3b210ccc5d5c8321dbced27630fd6339c",
+    "DropShield@TreeViewport/Canvas/TechNodes/Item": "2971d99fed7cb9bea6f4ab6f34d8a02f02566f870f36a5ca1697b4e741e15662",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropShield": "d9e5d1a0ba7b6caee1ebe0479c62377fe045253f954fc57ca4c84827243d5d56",
+    "DropAttackSpeedBuff@TreeViewport/Canvas/TechNodes/Item": "c53173c823fd6522fd1abadce56fc689c2649d33bbc794093a247b7c39eddd27",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropAttackSpeedBuff": "fc51241cde03f2bc189b75f2d3733e2d444a701e35cef4278f088cb872cddcd3",
+    "DropStimulant@TreeViewport/Canvas/TechNodes/Item": "3746c2091d1be5d4e4df502e2cdb400b60dc4e5b3bb503f57ac39771e5da8e43",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropStimulant": "9c4d0e6343c6bdfa1ad885b52f04779531ef9466bd01d75831d6927d4802bd26",
+    "DropLifeSteal@TreeViewport/Canvas/TechNodes/Item": "5a1634f539e85d1483a55524cf8396be4817de26209ee2f2487b3c24a0e754ce",
+    "Icon@TreeViewport/Canvas/TechNodes/Item/DropLifeSteal": "5ac3092e35dbdaac006c13732c8cdbad873ead8305dc28981f3e07022a4b5ef0",
+    "InvincibleDashUnlock@TreeViewport/Canvas/TechNodes/Item": "fbcb5c0eaf79035efaa4396431b08a98c916ce312b1e1cd938abe27be40826ce",
+    "MeleeDamage@TreeViewport/Canvas/TechNodes/Group1": "c65feb247f7f5dbdf0c505947d210f422b6353daacab49c522c1941e6cd4251d",
+    "MaximumHealth@TreeViewport/Canvas/TechNodes/Group1": "7ebb7702de6fea9704460090d93a266e782821215080f4ad663678747d666490",
+    "MaximumStamina@TreeViewport/Canvas/TechNodes/Group1": "f5bbe332afc73d8a662c2db7fa9e39a01ce81fb36285715603f2423ada1128b8",
+    "HealthRegeneration@TreeViewport/Canvas/TechNodes/Group1": "ef7e781e7d9dda283c10ba9531e21ba1f8fc3c1d56eb4ae293c3f42f6f1ed32b",
+    "DamageReduction@TreeViewport/Canvas/TechNodes/Group1": "571a183e37cae9fb391d0728e5788a6559431cc51af8f018e8155a86e2a932b2",
+    "MeleeCriticalChance@TreeViewport/Canvas/TechNodes/Group1": "bdc19692787b87ed383dbdb325e2851d7e7c5b5beef54de6f0c8d7903b170781",
+    "CriticalDamage@TreeViewport/Canvas/TechNodes/Group1": "ef1ad624cf0eba757fd40ae505aa6c64de2cd5a9e6d0d0368e446f318caac27e",
+    "ResourceMultiplier@TreeViewport/Canvas/TechNodes/Group1": "ad474322eb58b24a79075c711a389b5cf14c36cb2b9fbd91b366f48de0d31c17",
+    "ResourcePickupRange@TreeViewport/Canvas/TechNodes/Group1": "5231a45fc88339aaa99259a623ba2582eabe7d24f3a949d74f7af4f420fcecce",
+    "RareOreSpawnChance@TreeViewport/Canvas/TechNodes/Group1": "0570226629ac732038e8db9230f21fd24f022c5922371c7083caadbba4dab1c0",
+    "OreRefreshRate@TreeViewport/Canvas/TechNodes/Group1": "18310fc1dd4863561a1df2660df41d9be208299c08cd3ddc88eab45ff610beeb",
+    "SmallMonsterRefreshRate@TreeViewport/Canvas/TechNodes/Group1": "3352ebd706262ebea5bbc84bc4561bdd656a7ae1d7c197512fb4f0088733dfe3",
+    "AutoAttackUnlock@TreeViewport/Canvas/TechNodes/Group1": "cba8b38201abfd8f74a3a88dc7fbdef5066566e1674c8daac33007fa252d80ee",
+    "DashUnlock@TreeViewport/Canvas/TechNodes/Group1": "96ef7f2c87219737640704df11c9bdc35ca3b06036815d8e9e9b493ed3c65104",
+    "DashCooldownReduction@TreeViewport/Canvas/TechNodes/Group1": "2585672a67bd7bfb794b556327510fc7029748c112f2f8d9504d016e6fdc1036",
+    "MoveSpeed@TreeViewport/Canvas/TechNodes/Group1": "be3439c9f0c371d24099b5d2140eb3b4e776be6101b7e54f6a82461b6e8bd09f",
+    "MeleeAttackSpeed@TreeViewport/Canvas/TechNodes/Group1": "d4ecd7f4360969e2de0b5fcfa9367d57636bd2f33e51f737afa9b2229a9d2055",
+    "ArrowCapacity@TreeViewport/Canvas/TechNodes/Group1": "3df1b495183ff5a6d7a4698cc47df7faac4198f8388dfa7b31cba5a2bd4e95a1",
+    "GrenadeCapacity@TreeViewport/Canvas/TechNodes/Group1": "b17b16cd1e0b7e6786eebadfd606e0591a4bea9275d303cb09345c00cc73b05a",
+    "QuickShotUnlock@TreeViewport/Canvas/TechNodes/Group1": "cbf0deaeffb56e0219649a562c876123e24891d512f4e986fc99932c2ee893e7",
+    "ArrowDamage@TreeViewport/Canvas/TechNodes/Group1": "05da3d0fb91da94a2aa3200055c1904ba5c21b5d74cd439a20adf59704f830d7",
+    "ArrowFlightSpeed@TreeViewport/Canvas/TechNodes/Group1": "aacc217aeaedccd6294aec5b5f2a5b29e23032a2bd98a26bbc1f27130b80acdf",
+    "ArrowReplenishmentSpeed@TreeViewport/Canvas/TechNodes/Group1": "e214a6f59dc027910cc0b030335c2dd61b8a7f6007e304c55b17fec5ef41afe3",
+    "GrenadeDamage@TreeViewport/Canvas/TechNodes/Group1": "3deb8da277afafb8e8ff139ae045d3bf30228d9435c78e756f71e77f2de0c306",
+    "GrenadeRange@TreeViewport/Canvas/TechNodes/Group1": "47a2550465326848c2360fd4a952d2f00779cab3fb930af05bf6aa838707b4be",
+    "GrenadeReplenishmentSpeed@TreeViewport/Canvas/TechNodes/Group1": "bfc5a9c9ecf2bd4f9829646203f48158236fbe0fbf07d7840f2bfbcd900e3988",
+    "KnockbackForce@TreeViewport/Canvas/TechNodes/Group1": "ccfcbf6c5ab639011b6571dda0164d4db24d8c4e44d72a1b0292ecd2be5b010c",
+    "ArmorPenetration@TreeViewport/Canvas/TechNodes/Group1": "4d68f48003bb9990f133f5ffd59056619fd3e0615ef3a705a21896228a6ae596",
+    "BombThrowUnlock@TreeViewport/Canvas/TechNodes/Group2": "d702cb19797d469f9ede4679375254dd9c8d54e1fdc2cfaa1ee20ad91096566a",
+    "ArrowReplenishmentSpeed@TreeViewport/Canvas/TechNodes/Group2": "fc6b3112241e149aa8f99696fc601e17ed9ff71d13eb4b9c6e51555577ab96ba",
+    "ArrowCapacity@TreeViewport/Canvas/TechNodes/Group2": "521cef651256d96c613716a76d2e7c7a246f2a9d942daa3759841eb5219209d9",
+    "ArrowFlightSpeed@TreeViewport/Canvas/TechNodes/Group2": "65f0480fc819092fa5d8fc930b87b41fc81300859cdd284f4546eff7c3dc9b49",
+    "ArrowDamage@TreeViewport/Canvas/TechNodes/Group2": "8eaacadc0b904bdea84a11864f0476bb4846baae43474b5196b00d69c799236f",
+    "ArrowPierce@TreeViewport/Canvas/TechNodes/Group2": "fe280afae265b9d85193f6ed1a80a19d026155312f2ae4abcab401ae233a91df",
+    "MeleeDamage@TreeViewport/Canvas/TechNodes/Group2": "bd06da5e9e12e7e373756c54ea4988b2b51604602fd4c2c0982ea8ead1a40190",
+    "MeleeAttackSpeed@TreeViewport/Canvas/TechNodes/Group2": "cfbdaffcb2fac34a21bbc0de2977f22e547f16db5f6156f663567d53c15baf0a",
+    "CriticalDamage@TreeViewport/Canvas/TechNodes/Group2": "6e52809d69a3dad8a65bdb50b5430cb39373e6e70a12ccd0877784be15bdd927",
+    "MeleeCriticalChance@TreeViewport/Canvas/TechNodes/Group2": "b80f4bf5d316b139e836181511d04affcb1409b63d81f77f707cea6483d23b20",
+    "KnockbackForce@TreeViewport/Canvas/TechNodes/Group2": "974d05b7bcd3f55279a391a8d9e160fb0c5465cbbe98d4b4e00f7de05063d7a2",
+    "MaximumHealth@TreeViewport/Canvas/TechNodes/Group2": "172b5dd1bc3271ec81316b508981e3cbbd42bcdc9ef31f91f1822c7f3b5fb60f",
+    "HealthRegeneration@TreeViewport/Canvas/TechNodes/Group2": "3cdf8fc2bfde08e977fd8505914451bae65b7703687947cfc2169576d556a331",
+    "DamageReduction@TreeViewport/Canvas/TechNodes/Group2": "eb6852eb66f2792e25c08909a5d46593926996261cb042da72a998eb6613b53d",
+    "ArmorPenetration@TreeViewport/Canvas/TechNodes/Group2": "d284ec503cb586ea29e4768e3582c30b98a95b3df1790868a214aa47916504b6",
+    "MoveSpeed@TreeViewport/Canvas/TechNodes/Group2": "385f190210a7909b020b82ad40a1f075514bff0b2ae57c8b129551a7e73b2554",
+    "MaximumStamina@TreeViewport/Canvas/TechNodes/Group2": "d4c7e4797de113fe38682a57a69145c57509f478002cf91d9d2ab38bc305872a",
+    "ResourcePickupRange@TreeViewport/Canvas/TechNodes/Group2": "dd4017784a7f73e4a64018ef7dd0e860587f3323e3f36b03500fa498cc640589",
+    "ResourceMultiplier@TreeViewport/Canvas/TechNodes/Group2": "aa4799c8150dfc62d974ac93f6b290307cf0be2dd93762cc3d24f3aafaaf065e",
+    "RareOreSpawnChance@TreeViewport/Canvas/TechNodes/Group2": "5647f6eaacd2f9c93cd94acfd15b698c4d91225c5c37fcfa55e9a5b7e66bf19b",
+    "OreRefreshRate@TreeViewport/Canvas/TechNodes/Group2": "eb6c3bb2c7736acdbba8de2799beeeccc52c5e8e024263c09f5ea662af6c8793",
+    "SmallMonsterRefreshRate@TreeViewport/Canvas/TechNodes/Group2": "5cf6c6c9b9ecccdd8d00bc859988e205f77534bd6fd6347fcb8accd097ba732f",
+    "GrenadeCapacity@TreeViewport/Canvas/TechNodes/Group2": "cdd2f7fa5a298ce6ea363dfb78a7950b146a052d51344867eca54935e642e05d",
+    "GrenadeReplenishmentSpeed@TreeViewport/Canvas/TechNodes/Group2": "e167a22f70411f35ba937a36596b930096f3cac35ed83de2d2e6358e37bc31c6",
+    "GrenadeRange@TreeViewport/Canvas/TechNodes/Group2": "ab9cf00f565f317de5e5c6545fd90973c60f92f61077befc269c2bf449336e34",
+    "GrenadeDamage@TreeViewport/Canvas/TechNodes/Group2": "2f322a63e3f686e8921aa47b2974d6ebca63c51c327a67e304b888b2d3ad0f86",
+    "DashCooldownReduction@TreeViewport/Canvas/TechNodes/Group2": "976ad0ebf1258a5ab888ee504451f18ce35ec6ecf215e86d5d400cfb29e985d2"
+  }
+}

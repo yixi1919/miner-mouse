@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Economy/GrenadeAmmoPickup.cs" id="1_pickup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 14.0
+
+[node name="GrenadeAmmoPickup" type="Area2D" groups=["grenade_ammo_pickup"]]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_pickup")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(8, 0, 5.657, 5.657, 0, 8, -5.657, 5.657, -8, 0, -5.657, -5.657, 0, -8, 5.657, -5.657)
+color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="Fuse" type="Line2D" parent="."]
+points = PackedVector2Array(4, -6, 8, -11)
+width = 2.0
+default_color = Color(1, 0.55, 0.12, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")

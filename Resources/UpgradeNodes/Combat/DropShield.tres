@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://cyp3c3rkfgsw5"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropShield"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "护盾"
+Description = "拾取获得30点护盾，持续10秒。"
+GroupId = 4
+StartsAvailable = true
+UpgradeType = 48

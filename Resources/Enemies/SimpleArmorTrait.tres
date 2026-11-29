@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ArmorTrait" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Traits/ArmorTrait.cs" id="1_trait"]
+
+[resource]
+script = ExtResource("1_trait")
+DamageReduction = 0.25

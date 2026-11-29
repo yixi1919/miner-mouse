@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GroundDistanceMovementProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Movement/GroundDistanceMovementProfile.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+PreferredMinDistance = 0.0
+PreferredMaxDistance = 520.0

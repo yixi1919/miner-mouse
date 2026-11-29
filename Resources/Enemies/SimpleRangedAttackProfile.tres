@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RangedAttackProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/AttackProfiles/RangedAttackProfile.cs" id="1_profile"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/SimpleProjectile.tscn" id="2_projectile"]
+[ext_resource type="Resource" path="res://Resources/Enemies/SimpleSpreadAttackPattern.tres" id="3_pattern"]
+
+[resource]
+script = ExtResource("1_profile")
+ProjectileScene = ExtResource("2_projectile")
+Pattern = ExtResource("3_pattern")
+MinimumDistance = 220.0
+MaximumDistance = 650.0
+ProjectileSpeed = 520.0
+ProjectileDamage = 8.0
+ProjectileLifetime = 3.0
+ProjectileCount = 5

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DashAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/Small/Abilities/DashAbility.cs" id="1_ability"]
+
+[resource]
+script = ExtResource("1_ability")
+Cooldown = 3.0
+Speed = 500.0
+Duration = 0.2
+MinimumDistance = 280.0
+MaximumDistance = 650.0

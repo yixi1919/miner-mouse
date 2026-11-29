@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/FlowRock.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Art/Sprite/背景与障碍物/场景1/WoodCrate.png" id="2_art"]
+[ext_resource type="Script" path="res://Scripts/World/DestructibleConfig.cs" id="3_config"]
+
+[sub_resource type="Resource" id="Config"]
+script = ExtResource("3_config")
+MaxHealth = 30.0
+
+[sub_resource type="RectangleShape2D" id="Collision"]
+size = Vector2(60, 54)
+
+[node name="WoodCrate" instance=ExtResource("1_base")]
+Config = SubResource("Config")
+SampleDebrisColorFromTexture = false
+WoodenFragments = true
+DebrisColor = Color(0.51, 0.34, 0.18, 1)
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_art")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, 5)
+shape = SubResource("Collision")
+
+[node name="CoinDropper" parent="." index="2"]
+MinimumCount = 3
+MaximumCount = 3
+
+[node name="SortAnchor" parent="." index="4"]
+position = Vector2(3, 32)
+

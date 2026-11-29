@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://3nwmqvf077x3"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://cu6m8pql2gdbe" path="res://Art/UI/图标/鼠鼠我啊.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1")
+Id = "MouseSelf"
+Title = "鼠鼠我啊"
+Icon = ExtResource("2_icon")
+Description = "科技树的起点。本身不提供属性增益，升级后解锁第一区域的全部科技格子。"
+GroupId = 0
+UnlocksGroupId = 1
+StartsAvailable = true
+ProvidesUpgrade = true
+UpgradeType = 27

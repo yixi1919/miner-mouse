@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://ds3pyjupetjjd"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "SkillTower"
+Kind = 1
+ChoiceGroup = "active_skill"
+ChoiceCategory = 2
+Title = "箭塔"
+Description = "左键解锁，右键装备；每10秒在附近掉落箭塔道具，拾取后生成自动攻击箭塔。"
+GroupId = 6
+StartsAvailable = true
+UpgradeType = 56

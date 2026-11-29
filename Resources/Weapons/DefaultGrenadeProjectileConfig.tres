@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GrenadeProjectileConfig" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/GrenadeProjectileConfig.cs" id="1_config"]
+[ext_resource type="Resource" path="res://Resources/Combat/PlayerGrenadeExplosionConfig.tres" id="2_explosion"]
+
+[resource]
+script = ExtResource("1_config")
+ThrowSpeed = 500.0
+MaximumThrowDistance = 360.0
+FuseDelay = 4.0
+Explosion = ExtResource("2_explosion")
+ExplosionVisualDuration = 0.55

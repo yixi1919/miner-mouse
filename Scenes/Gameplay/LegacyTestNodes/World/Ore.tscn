@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://o2r5rh5luq6u" path="res://Scripts/World/Ore.cs" id="1_ore"]
+[ext_resource type="Resource" path="res://Resources/World/OreConfig.tres" id="2_config"]
+[ext_resource type="Script" uid="uid://drrksdvanr873" path="res://Scripts/Economy/CoinDropper.cs" id="3_dropper"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/LegacyTestNodes/World/CoinPickup.tscn" id="4_coin"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ore"]
+radius = 19.0
+
+[node name="Ore" type="StaticBody2D" groups=["destructible", "ore"]]
+script = ExtResource("1_ore")
+Config = ExtResource("2_config")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-18, -8, -8, -20, 8, -18, 20, -5, 15, 14, 0, 21, -17, 12)
+color = Color(0.52, 0.56, 0.62, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ore")
+
+[node name="CoinDropper" type="Node" parent="."]
+script = ExtResource("3_dropper")
+CoinPickupScene = ExtResource("4_coin")
+MinimumCount = 3
+MaximumCount = 5
+ScatterRadius = 32.0

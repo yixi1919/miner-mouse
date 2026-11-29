@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cg38hytrjytun"]
+
+[ext_resource type="Script" uid="uid://cklrgfgjuocj4" path="res://Scripts/UI/MainMenuController.cs" id="1_controller"]
+[ext_resource type="PackedScene" uid="uid://cpssgqiraiuk8" path="res://Scenes/UI/SettingsPanel.tscn" id="2_settings"]
+[ext_resource type="Texture2D" uid="uid://c260ce0qy86bm" path="res://Art/UI/主界面/主界面背景.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://b8whnchugxqjd" path="res://Art/UI/主界面/主界面标题.png" id="4_title"]
+[ext_resource type="Texture2D" uid="uid://dbshmej81wnc6" path="res://Art/UI/主界面/主界面按钮.png" id="5_button"]
+[ext_resource type="Texture2D" uid="uid://ddo8exk681acq" path="res://Art/UI/主界面/主界面按钮 高亮.png" id="6_button_hover"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/AboutPanel.tscn" id="7_about"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button"]
+texture = ExtResource("5_button")
+texture_margin_left = 34.0
+texture_margin_top = 18.0
+texture_margin_right = 34.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_hover"]
+texture = ExtResource("6_button_hover")
+texture_margin_left = 34.0
+texture_margin_top = 18.0
+texture_margin_right = 34.0
+texture_margin_bottom = 18.0
+
+[node name="MainMenu" type="Control" unique_id=1226796576]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_controller")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1595467755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1147296991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=540452787]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="TextureRect" parent="CenterContainer/Menu" unique_id=1767802063]
+custom_minimum_size = Vector2(800, 450)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="CenterContainer/Menu" unique_id=1058550989]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.16, 0.075, 0.025, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxTexture_button_hover")
+text = "开始"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/Menu" unique_id=506973958]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.16, 0.075, 0.025, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxTexture_button_hover")
+text = "设置"
+
+[node name="AboutButton" type="Button" parent="CenterContainer/Menu" unique_id=902004188]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.16, 0.075, 0.025, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxTexture_button_hover")
+text = "关于"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/Menu" unique_id=1949370076]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.16, 0.075, 0.025, 1)
+theme_override_colors/font_pressed_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.11, 0.045, 0.012, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxTexture_button")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/hover = SubResource("StyleBoxTexture_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxTexture_button_hover")
+text = "退出"
+
+[node name="SettingsPanel" parent="." unique_id=1016300001 instance=ExtResource("2_settings")]
+visible = false
+layout_mode = 1
+
+[node name="AboutPanel" parent="." unique_id=1048737871 instance=ExtResource("7_about")]
+visible = false
+layout_mode = 1

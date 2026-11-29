@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MeleeWeaponConfig" format=3 uid="uid://bfpvpsl333i10"]
+
+[ext_resource type="Script" uid="uid://btyfeysm7ewr5" path="res://Scripts/Weapons/MeleeWeaponConfig.cs" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+AttackCooldown = 0.7142857

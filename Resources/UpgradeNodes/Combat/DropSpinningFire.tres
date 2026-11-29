@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://bj2n6l8yhsy57"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropSpinningFire"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "转转火"
+Description = "拾取后获得10秒环绕火焰，每0.5秒对附近敌人造成伤害。"
+GroupId = 2
+StartsAvailable = true
+UpgradeType = 47

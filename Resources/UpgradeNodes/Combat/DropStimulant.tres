@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TechDefinition" format=3 uid="uid://b5x7j2352obpt"]
+
+[ext_resource type="Script" uid="uid://5pvr6f6qodxw" path="res://Scripts/Upgrades/TechDefinition.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+Id = "DropStimulant"
+Kind = 1
+ChoiceGroup = "drop_item"
+ChoiceCategory = 1
+Title = "兴奋剂"
+Description = "扣除当前HP的20%，10秒内移动速度和攻速增加50%。"
+GroupId = 2
+StartsAvailable = true
+UpgradeType = 50

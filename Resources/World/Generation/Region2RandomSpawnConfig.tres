@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="RandomSpawnConfig" format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/Generation/RandomSpawnConfig.cs" id="1_config"]
+[ext_resource type="Script" path="res://Scripts/World/Generation/RandomSpawnEntry.cs" id="2_entry"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Stone/FlowRock.tscn" id="3_rock"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestBee.tscn" id="4_sufj1"]
+[ext_resource type="Script" path="res://Scripts/World/Generation/RandomSpawnPool.cs" id="5_pool"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestGreenSlime.tscn" id="5_uu7xv"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestMandrake.tscn" id="6_24rty"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestMushroom.tscn" id="7_v3yd3"]
+[ext_resource type="PackedScene" path="res://Scenes/Gameplay/Enemy/Scene1/ForestPurpleSlime.tscn" id="8_k65om"]
+
+[sub_resource type="Resource" id="RandomSpawnEntry_rock"]
+script = ExtResource("2_entry")
+DisplayName = "石块"
+Scene = ExtResource("3_rock")
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="RandomSpawnPool_rocks"]
+script = ExtResource("5_pool")
+InitialCount = 90
+SpawnRatePerMinute = 4.0
+MaximumAlive = 90
+Entries = Array[ExtResource("2_entry")]([SubResource("RandomSpawnEntry_rock")])
+
+[sub_resource type="Resource" id="RandomSpawnEntry_monster"]
+script = ExtResource("2_entry")
+DisplayName = "Simple Enemy"
+Scene = ExtResource("4_sufj1")
+InitialSpawnOutsideView = true
+MinimumPlayerDistanceCells = 8
+ClearanceCells = 1
+
+[sub_resource type="Resource" id="Resource_7v1sa"]
+script = ExtResource("2_entry")
+Scene = ExtResource("5_uu7xv")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_tycsc"]
+script = ExtResource("2_entry")
+Scene = ExtResource("6_24rty")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_6rb0s"]
+script = ExtResource("2_entry")
+Scene = ExtResource("7_v3yd3")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="Resource_ln8t4"]
+script = ExtResource("2_entry")
+Scene = ExtResource("8_k65om")
+metadata/_custom_type_script = "uid://crdtldk3k6wqn"
+
+[sub_resource type="Resource" id="RandomSpawnPool_monsters"]
+script = ExtResource("5_pool")
+Kind = 1
+InitialCount = 4
+SpawnRatePerMinute = 1.5
+MaximumAlive = 10
+Entries = Array[ExtResource("2_entry")]([SubResource("RandomSpawnEntry_monster"), SubResource("Resource_7v1sa"), SubResource("Resource_tycsc"), SubResource("Resource_6rb0s"), SubResource("Resource_ln8t4")])
+
+[resource]
+script = ExtResource("1_config")
+Pools = Array[ExtResource("5_pool")]([SubResource("RandomSpawnPool_rocks"), SubResource("RandomSpawnPool_monsters")])
+PositionSearchAttempts = 160
+RegionId = 2

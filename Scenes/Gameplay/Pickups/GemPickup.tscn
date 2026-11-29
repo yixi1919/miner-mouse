@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Economy/CoinPickup.cs" id="1_pickup"]
+[ext_resource type="Resource" path="res://Resources/Economy/DefaultCoinPickupConfig.tres" id="2_config"]
+[ext_resource type="Script" path="res://Scripts/Rendering/WorldDepthSorter.cs" id="3_depth"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup_range"]
+radius = 120.0
+
+[node name="GemPickup" type="Area2D" groups=["gem_pickup"]]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("1_pickup")
+Config = ExtResource("2_config")
+Currency = 1
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Outline" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -12, 8, -8, 11, 2, 0, 12, -11, 2, -8, -8)
+color = Color(0.105882, 0.133333, 0.160784, 1)
+
+[node name="GemBody" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -9, 6, -6, 8, 2, 0, 9, -8, 2, -6, -6)
+color = Color(0.07451, 0.682353, 0.87451, 1)
+
+[node name="LeftFacet" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(-6, -6, 0, -9, -1, 5, -8, 2)
+color = Color(0.564706, 0.945098, 1, 1)
+
+[node name="BottomFacet" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(-1, 5, 8, 2, 0, 9)
+color = Color(0.027451, 0.32549, 0.619608, 1)
+
+[node name="PickupRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange"]
+shape = SubResource("CircleShape2D_pickup_range")
+
+[node name="WorldDepthSorter" type="Node" parent="."]
+script = ExtResource("3_depth")
+SortOriginPath = NodePath("../SortAnchor")
+
+[node name="SortAnchor" type="Marker2D" parent="."]
+position = Vector2(0, 12)
